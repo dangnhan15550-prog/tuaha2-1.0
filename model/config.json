@@ -1,0 +1,16 @@
+{
+  "vocab_size": 8192,
+  "n_layer": 6,
+  "n_head": 8,
+  "n_embd": 384,
+  "n_inner": 1024,
+  "max_seq_len": 512,
+  "dropout": 0.0,
+  "rope_theta": 10000.0,
+  "pad_id": 0,
+  "bos_id": 1,
+  "eos_id": 2,
+  "unk_id": 3,
+  "user_id": 4,
+  "assistant_id": 5
+}

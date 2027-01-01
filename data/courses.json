@@ -1,0 +1,1822 @@
+{
+  "python": [
+    {
+      "title": "Hello, World! & cấu trúc chương trình",
+      "level": "Cơ bản",
+      "summary": "Chương trình Python đầu tiên: comment, hàm main và cách file được chạy trực tiếp.",
+      "code": "# Chương trình Python đầu tiên\ndef main():\n    print(\"Xin chào, thế giới!\")\n\nif __name__ == \"__main__\":\n    main()",
+      "output": "Xin chào, thế giới!",
+      "tip": "Python dùng thụt lề (4 dấu cách) để phân khối lệnh, không dùng dấu ngoặc nhọn.",
+      "exercise": "Thêm một dòng print() chào tên bạn và chạy bằng lệnh `python main.py`."
+    },
+    {
+      "title": "Biến & kiểu dữ liệu",
+      "level": "Cơ bản",
+      "summary": "Khai báo biến, gán kiểu (type hint) và các kiểu cơ bản: str, int, float, bool.",
+      "code": "ten: str = \"Lan\"\ntuoi: int = 21\ndiem: float = 9.5\nla_sinh_vien: bool = True\n\nprint(ten, tuoi, diem, la_sinh_vien)\nprint(type(diem))",
+      "output": "Lan 21 9.5 True\n<class 'float'>",
+      "tip": "Type hint trong Python chỉ là gợi ý, không ép kiểu khi chạy; dùng mypy để kiểm tra tĩnh.",
+      "exercise": "Tạo 3 biến lưu tên, chiều cao và trạng thái đã tốt nghiệp của bạn."
+    },
+    {
+      "title": "Toán tử & biểu thức",
+      "level": "Cơ bản",
+      "summary": "Toán tử số học, chia lấy phần nguyên, lũy thừa và toán tử logic.",
+      "code": "a, b = 17, 5\nprint(a + b, a - b, a * b, a / b)\nprint(a // b, a % b, a ** b)\nprint(a > b and b != 0)\nprint(a // 2 == 8 or b == 0)",
+      "output": "22 12 85 3.4\n3 2 1419869\nTrue\nTrue",
+      "tip": "`//` trả về số nguyên làm tròn xuống; `/` luôn trả về float.",
+      "exercise": "Tính số dư khi chia 2027 cho 12 và kiểm tra năm 2027 có phải năm nhuận không."
+    },
+    {
+      "title": "Điều kiện if / elif / else",
+      "level": "Cơ bản",
+      "summary": "Rẽ nhánh chương trình dựa trên điều kiện, hỗ trợ nhiều nhánh elif.",
+      "code": "diem = 8.5\nif diem >= 9:\n    xep_loai = \"Xuất sắc\"\nelif diem >= 7:\n    xep_loai = \"Khá\"\nelif diem >= 5:\n    xep_loai = \"Trung bình\"\nelse:\n    xep_loai = \"Yếu\"\n\nprint(\"Xếp loại:\", xep_loai)",
+      "output": "Xếp loại: Khá",
+      "tip": "Có thể viết gọn: `xep_loai = 'Xuất sắc' if diem >= 9 else 'Khá'`.",
+      "exercise": "Viết chương trình kiểm tra một số có chia hết cho 2 và 3 cùng lúc không."
+    },
+    {
+      "title": "Vòng lặp for",
+      "level": "Cơ bản",
+      "summary": "Duyệt range, danh sách và các đối tượng có thể lặp (iterable).",
+      "code": "tong = 0\nfor i in range(1, 6):      # 1..5\n    tong += i\n\nfor ten in [\"An\", \"Bình\", \"Chi\"]:\n    print(\"Xin chào\", ten)\n\nprint(\"Tổng =\", tong)",
+      "output": "Xin chào An\nXin chào Bình\nXin chào Chi\nTổng = 15",
+      "tip": "`range(1, 6)` không bao gồm 6; thêm tham số thứ 3 để đặt bước nhảy: `range(0, 10, 2)`.",
+      "exercise": "In bảng cửu chương của 7 bằng vòng lặp for."
+    },
+    {
+      "title": "Vòng lặp while, break & continue",
+      "level": "Cơ bản",
+      "summary": "Lặp cho đến khi điều kiện sai, dùng break để thoát và continue để bỏ qua.",
+      "code": "n = 5\nwhile n > 0:\n    if n == 3:\n        n -= 1\n        continue      # bỏ qua n = 3\n    if n == 1:\n        break         # dừng trước khi in 1\n    print(\"Đếm:\", n)\n    n -= 1",
+      "output": "Đếm: 5\nĐếm: 4\nĐếm: 2",
+      "tip": "Luôn cập nhật biến điều kiện trong while nếu không vòng lặp sẽ chạy vô hạn.",
+      "exercise": "Dùng while để tìm ước số lớn nhất chung của 24 và 18."
+    },
+    {
+      "title": "Danh sách (list)",
+      "level": "Cơ bản",
+      "summary": "Thêm, chèn, truy cập, cắt lát và sắp xếp danh sách động.",
+      "code": "sinh_vien = [\"An\", \"Bình\"]\nsinh_vien.append(\"Chi\")\nsinh_vien.insert(1, \"Dũng\")\n\nprint(sinh_vien)\nprint(\"Đầu:\", sinh_vien[0], \"| Cuối:\", sinh_vien[-1])\nprint(\"Cắt lát:\", sinh_vien[1:3])\nprint(\"Sắp xếp:\", sorted(sinh_vien))",
+      "output": "['An', 'Dũng', 'Bình', 'Chi']\nĐầu: An | Cuối: Chi\nCắt lát: ['Dũng', 'Bình']\nSắp xếp: ['An', 'Bình', 'Chi', 'Dũng']",
+      "tip": "Chỉ số âm (-1) lấy phần tử cuối; `list[::-1]` đảo ngược danh sách.",
+      "exercise": "Loại bỏ phần tử trùng lặp khỏi `[1, 2, 2, 3, 1]` bằng `set()`."
+    },
+    {
+      "title": "Từ điển (dict)",
+      "level": "Cơ bản",
+      "summary": "Lưu dữ liệu dạng cặp key–value, tra cứu nhanh và duyệt items.",
+      "code": "diem = {\"An\": 9, \"Bình\": 7.5}\ndiem[\"Chi\"] = 8\n\nprint(\"Dũng:\", diem.get(\"Dũng\", \"Không có\"))\nfor ten, d in diem.items():\n    print(ten, \"->\", d)",
+      "output": "Dũng: Không có\nAn -> 9\nBình -> 7.5\nChi -> 8",
+      "tip": "Dùng `dict.get(key, default)` để tránh lỗi KeyError khi khóa không tồn tại.",
+      "exercise": "Đếm số lần xuất hiện của mỗi từ trong một câu bằng dict."
+    },
+    {
+      "title": "Hàm & tham số",
+      "level": "Cơ bản",
+      "summary": "Định nghĩa hàm, tham số mặc định, tham số biến đổi *args và giá trị trả về.",
+      "code": "def tinh_tong(*so: float) -> float:\n    return sum(so)\n\ndef chao(ten: str = \"bạn\") -> str:\n    return f\"Xin chào {ten}!\"\n\nprint(tinh_tong(1, 2, 3, 4))\nprint(chao())\nprint(chao(\"Minh\"))",
+      "output": "10\nXin chào bạn!\nXin chào Minh!",
+      "tip": "F-string `f\"{ten}\"` là cách format chuỗi hiện đại, dễ đọc nhất trong Python 3.6+.",
+      "exercise": "Viết hàm `tinh_dien_tich(r)` trả về diện tích hình tròn."
+    },
+    {
+      "title": "Lambda & closure",
+      "level": "Trung cấp",
+      "summary": "Hàm ẩn danh bằng lambda và hàm ghi nhớ biến của phạm vi bên ngoài.",
+      "code": "def tao_bo_dem():\n    dem = 0\n    def tang():\n        nonlocal dem\n        dem += 1\n        return dem\n    return tang\n\ntang = tao_bo_dem()\nprint(tang(), tang(), tang())\n\nbinh_phuong = lambda x: x * x\nprint(binh_phuong(7))",
+      "output": "1 2 3\n49",
+      "tip": "Dùng `nonlocal` để thay đổi biến của hàm cha; lambda tốt nhất cho biểu thức ngắn.",
+      "exercise": "Viết closure `tao_he_so(k)` trả về hàm nhân mọi đầu vào với k."
+    },
+    {
+      "title": "Lớp & đối tượng (OOP)",
+      "level": "Trung cấp",
+      "summary": "Khai báo class, hàm khởi tạo __init__, phương thức và thuộc tính đối tượng.",
+      "code": "class NhanVien:\n    def __init__(self, ten: str, luong: float):\n        self.ten = ten\n        self.luong = luong\n\n    def thong_tin(self) -> str:\n        return f\"{self.ten}: {self.luong:,.0f} VNĐ\"\n\nnv = NhanVien(\"Minh\", 15_000_000)\nprint(nv.thong_tin())",
+      "output": "Minh: 15,000,000 VNĐ",
+      "tip": "Thêm `@dataclass` để tự sinh __init__, __repr__ và __eq__ cho lớp chứa dữ liệu.",
+      "exercise": "Tạo lớp `HinhChuNhat` với phương thức `dien_tich()` và `chu_vi()`."
+    },
+    {
+      "title": "Kế thừa & đa hình",
+      "level": "Trung cấp",
+      "summary": "Lớp con kế thừa lớp cha và ghi đè phương thức để hành vi khác nhau.",
+      "code": "class DongVat:\n    def keu(self) -> str:\n        return \"...\"\n\nclass Cho(DongVat):\n    def keu(self) -> str:\n        return \"Gâu gâu!\"\n\nclass Meo(DongVat):\n    def keu(self) -> str:\n        return \"Meo meo!\"\n\nfor dv in [Cho(), Meo(), DongVat()]:\n    print(dv.keu())",
+      "output": "Gâu gâu!\nMeo meo!\n...",
+      "tip": "Python dùng duck typing: không cần kế thừa, chỉ cần đối tượng có đúng phương thức.",
+      "exercise": "Tạo lớp cha `Hinh` với `tinh_dien_tich()`, rồi kế thừa cho `Vuong` và `Tron`."
+    },
+    {
+      "title": "Xử lý ngoại lệ",
+      "level": "Trung cấp",
+      "summary": "Bắt lỗi bằng try/except/finally để chương trình không bị dừng đột ngột.",
+      "code": "try:\n    so = int(\"abc\")\n    ket_qua = 100 / so\nexcept ValueError:\n    print(\"Lỗi: chuỗi không phải số nguyên!\")\nexcept ZeroDivisionError:\n    print(\"Lỗi: không thể chia cho 0!\")\nelse:\n    print(\"Kết quả:\", ket_qua)\nfinally:\n    print(\"Luôn chạy để dọn dẹp\")",
+      "output": "Lỗi: chuỗi không phải số nguyên!\nLuôn chạy để dọn dẹp",
+      "tip": "Bắt lỗi cụ thể thay vì `except:` trần để không che giấu bug.",
+      "exercise": "Bọc đoạn đọc file bằng try/except FileNotFoundError."
+    },
+    {
+      "title": "Đọc & ghi tệp",
+      "level": "Trung cấp",
+      "summary": "Dùng pathlib để ghi và đọc tệp văn bản với encoding UTF-8.",
+      "code": "from pathlib import Path\n\nduong_dan = Path(\"note.txt\")\nduong_dan.write_text(\"Dòng 1\\nDòng 2\", encoding=\"utf-8\")\n\nfor dong in duong_dan.read_text(encoding=\"utf-8\").splitlines():\n    print(\"->\", dong)",
+      "output": "-> Dòng 1\n-> Dòng 2",
+      "tip": "Luôn chỉ định `encoding='utf-8'` để xử lý tiếng Việt ổn định trên mọi hệ điều hành.",
+      "exercise": "Ghi danh sách tên vào file `ten.txt`, mỗi tên một dòng rồi đọc lại."
+    },
+    {
+      "title": "Biểu thức chính quy (Regex)",
+      "level": "Trung cấp",
+      "summary": "Tìm email và số điện thoại trong chuỗi bằng module re.",
+      "code": "import re\n\ntext = \"Liên hệ: minh@example.com hoặc 0901234567\"\nemail = re.search(r\"[\\w.-]+@[\\w.-]+\\.\\w+\", text)\nso_dt = re.findall(r\"0\\d{9}\", text)\n\nprint(\"Email:\", email.group())\nprint(\"Điện thoại:\", so_dt)",
+      "output": "Email: minh@example.com\nĐiện thoại: ['0901234567']",
+      "tip": "Dùng raw string `r\"...\"` cho regex để không phải escape dấu backslash hai lần.",
+      "exercise": "Kiểm tra một chuỗi có phải mật khẩu ≥ 8 ký tự gồm chữ và số không."
+    },
+    {
+      "title": "List comprehension & Generics",
+      "level": "Trung cấp",
+      "summary": "Tạo danh sách, từ điển ngắn gọn và dùng kiểu tổng quát `list[int]`.",
+      "code": "so_chan: list[int] = [x for x in range(1, 11) if x % 2 == 0]\nbinh_phuong: dict[int, int] = {x: x * x for x in range(1, 6)}\n\nprint(so_chan)\nprint(binh_phuong)",
+      "output": "[2, 4, 6, 8, 10]\n{1: 1, 2: 4, 3: 9, 4: 16, 5: 25}",
+      "tip": "Generator `(x*x for x in range(1000000))` tiết kiệm bộ nhớ vì sinh giá trị theo yêu cầu.",
+      "exercise": "Dùng comprehension tạo danh sách các số từ 1–20 chia hết cho 3 hoặc 5."
+    },
+    {
+      "title": "Bất đồng bộ (asyncio)",
+      "level": "Nâng cao",
+      "summary": "Chạy nhiều tác vụ I/O song song với async/await và asyncio.gather.",
+      "code": "import asyncio\n\nasync def tai_du_lieu(id: int):\n    await asyncio.sleep(0.1)      # giả lập gọi mạng\n    return f\"Dữ liệu {id}\"\n\nasync def main():\n    ket_qua = await asyncio.gather(*(tai_du_lieu(i) for i in range(3)))\n    print(ket_qua)\n\nasyncio.run(main())",
+      "output": "['Dữ liệu 0', 'Dữ liệu 1', 'Dữ liệu 2']",
+      "tip": "asyncio phù hợp cho I/O (mạng, file), không tăng tốc tác vụ tính toán nặng (dùng multiprocessing).",
+      "exercise": "Đo thời gian chạy 5 tác vụ `asyncio.sleep(0.2)` tuần tự vs. `gather`."
+    },
+    {
+      "title": "Module & tổ chức dự án",
+      "level": "Nâng cao",
+      "summary": "Chia code thành file, import hàm và dùng `__name__` để tách logic chạy chính.",
+      "code": "# --- utils.py ---\ndef lam_sach_chuoi(s: str) -> str:\n    return \" \".join(s.strip().split())\n\n# --- main.py ---\nfrom utils import lam_sach_chuoi\n\nprint(lam_sach_chuoi(\"  Học   Python  \"))",
+      "output": "Học Python",
+      "tip": "Mỗi thư mục có `__init__.py` được xem là package; quản lý thư viện bằng `pyproject.toml` + pip/uv.",
+      "exercise": "Tạo package `tinhtoan/` gồm `hinh.py` và `main.py`, import và sử dụng."
+    },
+    {
+      "title": "JSON & gọi API",
+      "level": "Nâng cao",
+      "summary": "Chuyển đổi dict ↔ JSON và gửi yêu cầu HTTP POST bằng thư viện chuẩn.",
+      "code": "import json, urllib.request\n\npayload = json.dumps({\"name\": \"Arena\", \"lang\": \"Python\"}).encode()\nreq = urllib.request.Request(\n    \"https://httpbin.org/post\", data=payload,\n    headers={\"Content-Type\": \"application/json\"}, method=\"POST\"\n)\nwith urllib.request.urlopen(req, timeout=5) as res:\n    data = json.loads(res.read())\nprint(data[\"json\"])",
+      "output": "{'name': 'Arena', 'lang': 'Python'}",
+      "tip": "Trong dự án thực tế nên dùng `requests` hoặc `httpx` để có timeout, retry và xử lý lỗi dễ hơn.",
+      "exercise": "Gọi API công khai và in ra tên một số Repository GitHub."
+    },
+    {
+      "title": "Dự án mini: Ứng dụng Todo",
+      "level": "Dự án",
+      "summary": "Gộp class, list, dict và vòng lặp để xây quản lý công việc cơ bản.",
+      "code": "class TodoApp:\n    def __init__(self):\n        self.viec = []\n\n    def them(self, ten):\n        self.viec.append({\"ten\": ten, \"xong\": False})\n\n    def hoan_thanh(self, stt):\n        self.viec[stt][\"xong\"] = True\n\n    def hien_thi(self):\n        for i, v in enumerate(self.viec):\n            print(f\"{i}. [{'x' if v['xong'] else ' '}] {v['ten']}\")\n\napp = TodoApp()\napp.them(\"Học Python\")\napp.them(\"Làm bài tập\")\napp.hoan_thanh(0)\napp.hien_thi()",
+      "output": "0. [x] Học Python\n1. [ ] Làm bài tập",
+      "tip": "Mở rộng bằng cách lưu `self.viec` ra file JSON để dữ liệu không mất khi tắt chương trình.",
+      "exercise": "Thêm phương thức `xoa(stt)` và `dem_chua_xong()`."
+    }
+  ],
+  "javascript": [
+    {
+      "title": "Hello, World! & cấu trúc chương trình",
+      "level": "Cơ bản",
+      "summary": "Chạy JavaScript trong trình duyệt (console) hoặc Node.js.",
+      "code": "// Chương trình JavaScript đầu tiên\nfunction main() {\n  console.log(\"Xin chào, thế giới!\");\n}\n\nmain();",
+      "output": "Xin chào, thế giới!",
+      "tip": "Dùng `const` và `let`, tránh `var` vì `var` có phạm vi hàm và dễ gây lỗi.",
+      "exercise": "Mở DevTools (F12) → Console và in ra tên bạn."
+    },
+    {
+      "title": "Biến & kiểu dữ liệu",
+      "level": "Cơ bản",
+      "summary": "Kiểu nguyên thủy: string, number, boolean, null, undefined, symbol, bigint.",
+      "code": "const ten = \"Lan\";\nlet tuoi = 21;\nconst diem = 9.5;\nconst laSinhVien = true;\n\nconsole.log(ten, tuoi, diem, laSinhVien);\nconsole.log(typeof diem, typeof null);",
+      "output": "Lan 21 9.5 true\nnumber object",
+      "tip": "`typeof null` trả về 'object' là lỗi lịch sử của JS; kiểm tra null bằng `=== null`.",
+      "exercise": "Tạo biến `const` chứa mảng và thử gán lại biến đó để thấy lỗi."
+    },
+    {
+      "title": "Toán tử & biểu thức",
+      "level": "Cơ bản",
+      "summary": "Toán tử số học, so sánh nghiêm ngặt `===` và toán tử logic.",
+      "code": "const a = 17, b = 5;\nconsole.log(a + b, a - b, a * b, a / b);\nconsole.log(a % b, a ** b);\nconsole.log(\"5\" === 5, \"5\" == 5);\nconsole.log(a > b && b !== 0);",
+      "output": "22 12 85 3.4\n2 1419857\nfalse true\ntrue",
+      "tip": "Luôn dùng `===` / `!==` để tránh ép kiểu ngầm của `==`.",
+      "exercise": "Dùng `??` (nullish coalescing) gán giá trị mặc định khi biến là null/undefined."
+    },
+    {
+      "title": "Điều kiện if / else",
+      "level": "Cơ bản",
+      "summary": "Rẽ nhánh và dùng ternary operator cho biểu thức ngắn.",
+      "code": "const diem = 8.5;\nlet xepLoai;\nif (diem >= 9) xepLoai = \"Xuất sắc\";\nelse if (diem >= 7) xepLoai = \"Khá\";\nelse xepLoai = \"Cần cố gắng\";\n\nconst tinhTrang = diem >= 5 ? \"Đậu\" : \"Rớt\";\nconsole.log(xepLoai, \"|\", tinhTrang);",
+      "output": "Khá | Đậu",
+      "tip": "Falsy trong JS: false, 0, '', null, undefined, NaN. Còn `[]` và `{}` là truthy.",
+      "exercise": "Viết hàm trả về 'Chẵn' hoặc 'Lẻ' dựa vào một số nguyên."
+    },
+    {
+      "title": "Vòng lặp for & for...of",
+      "level": "Cơ bản",
+      "summary": "Duyệt chỉ số bằng for cổ điển và duyệt phần tử bằng for...of.",
+      "code": "let tong = 0;\nfor (let i = 1; i <= 5; i++) tong += i;\n\nfor (const ten of [\"An\", \"Bình\", \"Chi\"]) {\n  console.log(\"Xin chào\", ten);\n}\nconsole.log(\"Tổng =\", tong);",
+      "output": "Xin chào An\nXin chào Bình\nXin chào Chi\nTổng = 15",
+      "tip": "Dùng `for...of` cho mảng/string, `for...in` cho khóa object (cẩn thận với prototype).",
+      "exercise": "In bảng cửu chương của 7 bằng vòng lặp."
+    },
+    {
+      "title": "Vòng lặp while, break & continue",
+      "level": "Cơ bản",
+      "summary": "Lặp theo điều kiện và điều khiển luồng bằng break/continue.",
+      "code": "let n = 5;\nwhile (n > 0) {\n  if (n === 3) { n--; continue; }\n  if (n === 1) break;\n  console.log(\"Đếm:\", n);\n  n--;\n}",
+      "output": "Đếm: 5\nĐếm: 4\nĐếm: 2",
+      "tip": "do...while luôn chạy ít nhất một lần, phù hợp khi cần nhập liệu cho đến khi hợp lệ.",
+      "exercise": "Viết vòng lặp tìm số Fibonacci nhỏ hơn 100."
+    },
+    {
+      "title": "Mảng (Array)",
+      "level": "Cơ bản",
+      "summary": "Thêm, xóa, cắt lát và các phương thức map/filter/reduce.",
+      "code": "const sv = [\"An\", \"Bình\"];\nsv.push(\"Chi\");\nsv.splice(1, 0, \"Dũng\");\n\nconsole.log(sv);\nconsole.log(sv.slice(1, 3));\nconst tong = [1, 2, 3, 4].reduce((a, b) => a + b, 0);\nconsole.log(\"Tổng:\", tong);",
+      "output": "[ 'An', 'Dũng', 'Bình', 'Chi' ]\n[ 'Dũng', 'Bình' ]\nTổng: 10",
+      "tip": "`map` tạo mảng mới, `forEach` chỉ duyệt để gây hiệu ứng phụ.",
+      "exercise": "Dùng `.filter()` lọc các số chẵn từ `[1,2,3,4,5,6]`."
+    },
+    {
+      "title": "Object & Map",
+      "level": "Cơ bản",
+      "summary": "Lưu cặp khóa–giá trị với object literal và Map hiện đại.",
+      "code": "const diem = { An: 9, Bình: 7.5 };\ndiem.Chi = 8;\nconsole.log(\"Dũng:\", diem.Dũng ?? \"Không có\");\n\nconst map = new Map([[\"An\", 9], [\"Bình\", 7.5]]);\nmap.set(\"Chi\", 8);\nfor (const [ten, d] of map) console.log(ten, \"->\", d);",
+      "output": "Dũng: Không có\nAn -> 9\nBình -> 7.5\nChi -> 8",
+      "tip": "Map giữ thứ tự chèn và cho phép key là bất kỳ kiểu nào, nhanh hơn object khi thêm/xóa nhiều.",
+      "exercise": "Chuyển một object thành Map rồi lấy danh sách tất cả key."
+    },
+    {
+      "title": "Hàm & tham số",
+      "level": "Cơ bản",
+      "summary": "Function declaration, arrow function, tham số mặc định và rest parameter.",
+      "code": "function tinhTong(...so) {\n  return so.reduce((a, b) => a + b, 0);\n}\nconst chao = (ten = \"bạn\") => `Xin chào ${ten}!`;\n\nconsole.log(tinhTong(1, 2, 3, 4));\nconsole.log(chao(), chao(\"Minh\"));",
+      "output": "10\nXin chào bạn! Xin chào Minh!",
+      "tip": "Arrow function không có `this` riêng — rất tiện trong callback và React.",
+      "exercise": "Viết hàm `tinhDienTich(r)` dùng arrow function."
+    },
+    {
+      "title": "Closure & hàm bậc cao",
+      "level": "Trung cấp",
+      "summary": "Hàm ghi nhớ biến ngoài phạm vi và nhận hàm khác làm tham số.",
+      "code": "function taoBoDem() {\n  let dem = 0;\n  return () => ++dem;\n}\nconst tang = taoBoDem();\nconsole.log(tang(), tang(), tang());\n\nconst binhPhuong = x => x * x;\nconsole.log([1, 2, 3].map(binhPhuong));",
+      "output": "1 2 3\n[ 1, 4, 9 ]",
+      "tip": "Closure là nền tảng của debounce, throttle, cache và React hooks.",
+      "exercise": "Viết hàm `taoHeSo(k)` trả về hàm nhân đầu vào với k."
+    },
+    {
+      "title": "Lớp & đối tượng (ES6 class)",
+      "level": "Trung cấp",
+      "summary": "Class, constructor và phương thức — cú pháp ngọt của prototype.",
+      "code": "class NhanVien {\n  constructor(ten, luong) {\n    this.ten = ten;\n    this.luong = luong;\n  }\n  thongTin() {\n    return `${this.ten}: ${this.luong.toLocaleString(\"vi-VN\")} VNĐ`;\n  }\n}\nconsole.log(new NhanVien(\"Minh\", 15000000).thongTin());",
+      "output": "Minh: 15.000.000 VNĐ",
+      "tip": "Bên dưới class vẫn là prototype; method không bị tạo lại cho mỗi instance.",
+      "exercise": "Thêm getter `luongNam` tính lương × 12."
+    },
+    {
+      "title": "Kế thừa & đa hình",
+      "level": "Trung cấp",
+      "summary": "Dùng extends và super để tái sử dụng và ghi đè hành vi.",
+      "code": "class DongVat {\n  keu() { return \"...\"; }\n}\nclass Cho extends DongVat {\n  keu() { return \"Gâu gâu!\"; }\n}\nclass Meo extends DongVat {\n  keu() { return \"Meo meo!\"; }\n}\nfor (const dv of [new Cho(), new Meo(), new DongVat()]) {\n  console.log(dv.keu());\n}",
+      "output": "Gâu gâu!\nMeo meo!\n...",
+      "tip": "JS không có interface ở runtime; dùng TypeScript nếu cần kiểm tra hợp đồng kiểu.",
+      "exercise": "Tạo lớp cha `Hinh` và lớp con `Vuong`, `Tron` đều có `dienTich()`."
+    },
+    {
+      "title": "Xử lý lỗi try / catch",
+      "level": "Trung cấp",
+      "summary": "Bắt ngoại lệ, dùng finally và ném lỗi tùy biến với throw.",
+      "code": "try {\n  const so = Number(\"abc\");\n  if (Number.isNaN(so)) throw new Error(\"Không phải số hợp lệ\");\n  console.log(100 / so);\n} catch (err) {\n  console.log(\"Lỗi:\", err.message);\n} finally {\n  console.log(\"Hoàn tất\");\n}",
+      "output": "Lỗi: Không phải số hợp lệ\nHoàn tất",
+      "tip": "Với async/await, đặt `await` bên trong `try` để bắt lỗi từ Promise.",
+      "exercise": "Viết hàm `chia(a, b)` ném lỗi khi b === 0."
+    },
+    {
+      "title": "Đọc & ghi tệp (Node.js)",
+      "level": "Trung cấp",
+      "summary": "Dùng module fs/promises để làm việc với file bất đồng bộ.",
+      "code": "import { writeFile, readFile } from \"node:fs/promises\";\n\nawait writeFile(\"note.txt\", \"Dòng 1\\nDòng 2\", \"utf8\");\nconst noiDung = await readFile(\"note.txt\", \"utf8\");\nfor (const dong of noiDung.split(\"\\n\")) console.log(\"->\", dong);",
+      "output": "-> Dòng 1\n-> Dòng 2",
+      "tip": "Cần `\"type\": \"module\"` trong package.json để dùng `import`, hoặc dùng `require()`.",
+      "exercise": "Ghi mảng JSON ra file `data.json` rồi đọc lại bằng JSON.parse."
+    },
+    {
+      "title": "Biểu thức chính quy (RegExp)",
+      "level": "Trung cấp",
+      "summary": "Tìm email, số điện thoại và thay thế chuỗi bằng RegExp.",
+      "code": "const text = \"Liên hệ: minh@example.com hoặc 0901234567\";\nconsole.log(text.match(/[\\w.-]+@[\\w.-]+\\.\\w+/)?.[0]);\nconsole.log(text.match(/0\\d{9}/g));\nconsole.log(\"  Học   JS  \".replace(/\\s+/g, \" \").trim());",
+      "output": "minh@example.com\n[ '0901234567' ]\nHọc JS",
+      "tip": "Cờ `g` tìm tất cả, `i` không phân biệt hoa thường, `m` khớp từng dòng.",
+      "exercise": "Kiểm tra mật khẩu có ít nhất 8 ký tự gồm chữ và số."
+    },
+    {
+      "title": "Destructuring & Spread",
+      "level": "Trung cấp",
+      "summary": "Giải cấu trúc mảng/object và sao chép, gộp dữ liệu gọn gàng.",
+      "code": "const [dau, ...conLai] = [1, 2, 3, 4];\nconst { ten, tuoi = 18 } = { ten: \"Lan\" };\nconst sv = [{ ten: \"An\" }, ...[{ ten: \"Bình\" }]];\n\nconsole.log(dau, conLai, ten, tuoi, sv);",
+      "output": "1 [ 2, 3, 4 ] Lan 18 [ { ten: 'An' }, { ten: 'Bình' } ]",
+      "tip": "Spread (`...`) tạo bản sao nông; muốn sao chép sâu dùng `structuredClone()`.",
+      "exercise": "Dùng destructuring đổi chỗ hai biến `a` và `b` trong một dòng."
+    },
+    {
+      "title": "Promise & async/await",
+      "level": "Nâng cao",
+      "summary": "Xử lý tác vụ bất đồng bộ tuần tự hoặc song song với Promise.all.",
+      "code": "const taiDuLieu = async id => {\n  await new Promise(r => setTimeout(r, 50));\n  return `Dữ liệu ${id}`;\n};\n\nconst ketQua = await Promise.all([1, 2, 3].map(taiDuLieu));\nconsole.log(ketQua);",
+      "output": "[ 'Dữ liệu 1', 'Dữ liệu 2', 'Dữ liệu 3' ]",
+      "tip": "Dùng `Promise.allSettled()` nếu muốn lấy kết quả ngay cả khi một tác vụ thất bại.",
+      "exercise": "So sánh thời gian chạy 3 tác vụ tuần tự với `Promise.all`."
+    },
+    {
+      "title": "Module & npm",
+      "level": "Nâng cao",
+      "summary": "Tách file với ES Modules và quản lý thư viện qua package.json.",
+      "code": "// --- utils.js ---\nexport const lamSachChuoi = s => \" \".join(s.trim().split(/\\s+/));\n\n// --- main.js ---\nimport { lamSachChuoi } from \"./utils.js\";\nconsole.log(lamSachChuoi(\"  Học   JavaScript  \"));",
+      "output": "Học JavaScript",
+      "tip": "Chạy `npm init -y` tạo package.json; thêm `\"type\": \"module\"` để dùng import/export.",
+      "exercise": "Cài đặt một gói npm và import nó vào file main.js."
+    },
+    {
+      "title": "JSON & fetch API",
+      "level": "Nâng cao",
+      "summary": "Gọi REST API bằng fetch, gửi JSON và xử lý phản hồi.",
+      "code": "const res = await fetch(\"https://httpbin.org/post\", {\n  method: \"POST\",\n  headers: { \"Content-Type\": \"application/json\" },\n  body: JSON.stringify({ name: \"Arena\", lang: \"JavaScript\" }),\n});\nif (!res.ok) throw new Error(`HTTP ${res.status}`);\nconst data = await res.json();\nconsole.log(data.json);",
+      "output": "{ name: 'Arena', lang: 'JavaScript' }",
+      "tip": "fetch không ném lỗi với status 404/500; luôn kiểm tra `res.ok`.",
+      "exercise": "Gọi API GitHub và in tên 3 repository công khai."
+    },
+    {
+      "title": "Dự án mini: Ứng dụng Todo",
+      "level": "Dự án",
+      "summary": "Xây lớp quản lý công việc dùng class, mảng và template string.",
+      "code": "class TodoApp {\n  constructor() { this.viec = []; }\n  them(ten) { this.viec.push({ ten, xong: false }); }\n  hoanThanh(stt) { this.viec[stt].xong = true; }\n  hienThi() {\n    this.viec.forEach((v, i) =>\n      console.log(`${i}. [${v.xong ? \"x\" : \" \"}] ${v.ten}`));\n  }\n}\nconst app = new TodoApp();\napp.them(\"Học JavaScript\");\napp.them(\"Làm bài tập\");\napp.hoanThanh(0);\napp.hienThi();",
+      "output": "0. [x] Học JavaScript\n1. [ ] Làm bài tập",
+      "tip": "Lưu vào `localStorage` để giữ dữ liệu khi tải lại trang.",
+      "exercise": "Thêm phương thức `xoa(stt)` và nút giao diện HTML đơn giản."
+    }
+  ],
+  "typescript": [
+    {
+      "title": "Hello, World! & thiết lập TypeScript",
+      "level": "Cơ bản",
+      "summary": "TypeScript là JavaScript có kiểu tĩnh; biên dịch sang JS bằng tsc.",
+      "code": "// Chạy: npm i -D typescript && npx tsc --init\nfunction chao(ten: string): string {\n  return `Xin chào, ${ten}!`;\n}\nconsole.log(chao(\"thế giới\"));",
+      "output": "Xin chào, thế giới!",
+      "tip": "Bật `\"strict\": true` trong tsconfig.json để phát hiện lỗi kiểu sớm nhất.",
+      "exercise": "Khởi tạo dự án TS và biên dịch file đầu tiên ra thư mục dist/."
+    },
+    {
+      "title": "Kiểu dữ liệu cơ bản",
+      "level": "Cơ bản",
+      "summary": "string, number, boolean, null, undefined, any, unknown và literal type.",
+      "code": "let ten: string = \"Lan\";\nlet tuoi: number = 21;\nlet daXong: boolean = false;\nlet khongRoType: unknown = \"có thể là gì đó\";\nlet trangThai: \"đang học\" | \"xong\" = \"đang học\";\n\nconsole.log(ten, tuoi, daXong, trangThai);",
+      "output": "Lan 21 false đang học",
+      "tip": "Ưu tiên `unknown` hơn `any`: buộc phải kiểm tra kiểu trước khi dùng.",
+      "exercise": "Khai báo kiểu literal cho các cấp độ 'dễ | trung bình | khó'."
+    },
+    {
+      "title": "Toán tử & type narrowing",
+      "level": "Cơ bản",
+      "summary": "Toán tử JS cộng thêm kiểm tra kiểu để thu hẹp kiểu (narrowing).",
+      "code": "function tinh(o: number | string): string {\n  if (typeof o === \"number\") {\n    return (o * 2).toFixed(1);   // o là number ở đây\n  }\n  return o.toUpperCase();        // o là string ở đây\n}\nconsole.log(tinh(21), tinh(\"ts\"));",
+      "output": "42.0 TS",
+      "tip": "Dùng `satisfies` để kiểm tra kiểu mà vẫn giữ kiểu suy luận chính xác.",
+      "exercise": "Viết hàm chấp nhận `string | number[]` và trả về độ dài."
+    },
+    {
+      "title": "Điều kiện & switch",
+      "level": "Cơ bản",
+      "summary": "Rẽ nhánh có kiểm tra exhaustiveness với never.",
+      "code": "type Cap = \"cao\" | \"trung\" | \"thap\";\nfunction mucLuaChon(cap: Cap): number {\n  switch (cap) {\n    case \"cao\": return 3;\n    case \"trung\": return 2;\n    case \"thap\": return 1;\n    default: {\n      const _: never = cap;   // báo lỗi nếu sót case\n      return _;\n    }\n  }\n}\nconsole.log(mucLuaChon(\"trung\"));",
+      "output": "2",
+      "tip": "Kiểu `never` ở nhánh default giúp compiler nhắc bạn khi thêm giá trị mới vào union.",
+      "exercise": "Thêm case mới vào `Cap` và xem compiler báo lỗi ở default."
+    },
+    {
+      "title": "Vòng lặp & iterable",
+      "level": "Cơ bản",
+      "summary": "for...of với mảng có kiểu, Map, Set và tuple.",
+      "code": "const diem: [string, number][] = [[\"An\", 9], [\"Bình\", 8]];\nlet tong = 0;\nfor (const [ten, d] of diem) {\n  tong += d;\n  console.log(`${ten}: ${d}`);\n}\nconsole.log(\"TB:\", (tong / diem.length).toFixed(2));",
+      "output": "An: 9\nBình: 8\nTB: 8.50",
+      "tip": "Tuple `[string, number]` cố định số lượng và kiểu từng vị trí.",
+      "exercise": "Duyệt `Map<string, number>` và tính tổng giá trị."
+    },
+    {
+      "title": "Hàm & kiểu trả về",
+      "level": "Cơ bản",
+      "summary": "Tham số tùy chọn, rest parameter, overload và function type.",
+      "code": "type CongThuc = (a: number, b: number) => number;\nconst cong: CongThuc = (a, b) => a + b;\n\nfunction tongTatCa(...so: number[]): number {\n  return so.reduce((a, b) => a + b, 0);\n}\nconsole.log(cong(3, 4), tongTatCa(1, 2, 3, 4));",
+      "output": "7 10",
+      "tip": "Gán kiểu cho biến hàm (`CongThuc`) rồi TypeScript tự suy luận kiểu tham số.",
+      "exercise": "Viết overload cho hàm `chao(ten: string)` và `chao(ten: string, lang: string)`."
+    },
+    {
+      "title": "Closure, Destructuring & Optional chaining",
+      "level": "Trung cấp",
+      "summary": "Hàm ghi nhớ biến, giải cấu trúc dữ liệu và truy cập thuộc tính lồng nhau an toàn.",
+      "code": "function taoBoDem(): () => number {\n  let dem = 0;\n  return () => ++dem;\n}\nconst tang = taoBoDem();\nconsole.log(tang(), tang());\n\nconst nguoiDung = { ten: \"Lan\", diaChi: null as { thanhPho: string } | null };\nconst { ten } = nguoiDung;\nconsole.log(ten, nguoiDung.diaChi?.thanhPho ?? \"Chưa có địa chỉ\");",
+      "output": "1 2\nLan Chưa có địa chỉ",
+      "tip": "`?.` trả về undefined khi đối tượng ở giữa là null/undefined, kết hợp `??` để đặt giá trị dự phòng.",
+      "exercise": "Viết hàm generic `taoHeSo<T>(k: T)` hoặc closure nhân đôi giá trị số."
+    },
+    {
+      "title": "Interface & Type Alias",
+      "level": "Trung cấp",
+      "summary": "Định nghĩa hình dáng object, thuộc tính tùy chọn và readonly.",
+      "code": "interface SinhVien {\n  readonly id: number;\n  ten: string;\n  diem?: number;\n}\nconst sv: SinhVien = { id: 1, ten: \"An\" };\nsv.diem = 9;\n// sv.id = 2;  // Lỗi: thuộc tính readonly\n\nconsole.log(sv);",
+      "output": "{ id: 1, ten: 'An', diem: 9 }",
+      "tip": "Interface dễ mở rộng (declaration merging, extends); type alias hợp cho union/intersection.",
+      "exercise": "Định nghĩa type `KetQua<T>` gồm `ok: boolean` và `data?: T`."
+    },
+    {
+      "title": "Generics",
+      "level": "Trung cấp",
+      "summary": "Viết hàm và kiểu tái sử dụng cho nhiều kiểu dữ liệu khác nhau.",
+      "code": "function dauTien<T>(mang: T[]): T | undefined {\n  return mang[0];\n}\ninterface Hop<T> { giaTri: T; }\n\nconsole.log(dauTien<number>([1, 2, 3]));\nconsole.log(dauTien([\"a\", \"b\"]));\nconst hop: Hop<string> = { giaTri: \"Xin chào\" };",
+      "output": "1\na\n{ giaTri: 'Xin chào' }",
+      "tip": "Thêm ràng buộc `<T extends { id: number }>` khi cần truy cập thuộc tính cụ thể.",
+      "exercise": "Viết hàm generic `daoNguoc<T>(mang: T[]): T[]`."
+    },
+    {
+      "title": "Class, access modifier & implements",
+      "level": "Trung cấp",
+      "summary": "public / private / protected, constructor rút gọn và hợp đồng interface.",
+      "code": "interface CoTen { layTen(): string; }\n\nclass NhanVien implements CoTen {\n  constructor(\n    public readonly ten: string,\n    private luong: number\n  ) {}\n  layTen(): string { return this.ten; }\n  tinhThuong(): number { return this.luong * 0.1; }\n}\nconst nv = new NhanVien(\"Minh\", 20000000);\nconsole.log(nv.layTen(), nv.tinhThuong());",
+      "output": "Minh 2000000",
+      "tip": "Modifier `private` chỉ kiểm tra lúc biên dịch; dùng `#luong` nếu cần riêng tư thật ở runtime.",
+      "exercise": "Tạo lớp con `QuanLy` kế thừa `NhanVien` và thêm `protected` thưởng."
+    },
+    {
+      "title": "Utility Types",
+      "level": "Trung cấp",
+      "summary": "Partial, Required, Pick, Omit, Record biến đổi kiểu có sẵn.",
+      "code": "interface NguoiDung { id: number; ten: string; email: string; }\ntype CapNhat = Partial<NguoiDung>;\ntype Nhanh = Pick<NguoiDung, \"id\" | \"ten\">;\ntype BangDiem = Record<string, number>;\n\nconst patch: CapNhat = { ten: \"Lan\" };\nconst bang: BangDiem = { An: 9, Bình: 8 };\nconsole.log(patch, bang);",
+      "output": "{ ten: 'Lan' } { An: 9, Bình: 8 }",
+      "tip": "Kết hợp `Omit<T, K>` và `Pick<T, K>` để tạo DTO cho API mà không lặp code.",
+      "exercise": "Tạo kiểu `NguoiDungKhongId` bằng `Omit`."
+    },
+    {
+      "title": "Union, Discriminated Union",
+      "level": "Trung cấp",
+      "summary": "Mô hình hóa trạng thái an toàn với thuộc tính phân biệt (tag).",
+      "code": "type TaiNguyen =\n  | { loai: \"than_cong\"; duLieu: string }\n  | { loai: \"that_bai\"; ma: number }\n  | { loai: \"dang_tai\" };\n\nfunction moTa(r: TaiNguyen): string {\n  switch (r.loai) {\n    case \"than_cong\": return \"OK: \" + r.duLieu;\n    case \"that_bai\": return \"Lỗi \" + r.ma;\n    case \"dang_tai\": return \"Đang tải...\";\n  }\n}\nconsole.log(moTa({ loai: \"than_cong\", duLieu: \"hello\" }));",
+      "output": "OK: hello",
+      "tip": "Pattern này là chuẩn để xử lý trạng thái loading / error / success trong React.",
+      "exercise": "Thêm biến thể 'rỗng' vào union và cập nhật switch."
+    },
+    {
+      "title": "Xử lý lỗi & Result type",
+      "level": "Trung cấp",
+      "summary": "Bắt lỗi với unknown trong catch và trả về kết quả có kiểu rõ ràng.",
+      "code": "function chia(a: number, b: number): number {\n  if (b === 0) throw new RangeError(\"Không thể chia cho 0\");\n  return a / b;\n}\ntry {\n  console.log(chia(10, 2));\n} catch (err: unknown) {\n  if (err instanceof Error) console.log(\"Lỗi:\", err.message);\n}",
+      "output": "5",
+      "tip": "Từ TS 4.4, biến trong `catch` mặc định là `unknown`, phải kiểm tra trước khi đọc `.message`.",
+      "exercise": "Viết hàm `docSo(s: string): number | null` không ném lỗi."
+    },
+    {
+      "title": "Đọc & ghi tệp (Node.js)",
+      "level": "Trung cấp",
+      "summary": "Dùng node:fs/promises với kiểu rõ ràng và xử lý lỗi khi đọc tệp.",
+      "code": "import { readFile, writeFile } from \"node:fs/promises\";\n\nconst duongDan: string = \"note.txt\";\nawait writeFile(duongDan, \"Dòng 1\\nDòng 2\", \"utf8\");\nconst noiDung: string = await readFile(duongDan, \"utf8\");\nnoiDung.split(\"\\n\").forEach((dong, i) => console.log(`${i}: ${dong}`));",
+      "output": "0: Dòng 1\n1: Dòng 2",
+      "tip": "Chạy với Node 18+ và `\"type\": \"module\"` trong package.json để dùng top-level await.",
+      "exercise": "Viết hàm `docJson<T>(path: string): Promise<T>` parse nội dung tệp JSON."
+    },
+    {
+      "title": "Array, Map, Set & Readonly",
+      "level": "Trung cấp",
+      "summary": "Kiểu cho collection và các phương thức map/filter có suy luận kiểu.",
+      "code": "const so: readonly number[] = [1, 2, 3, 4];\nconst chan = so.filter(x => x % 2 === 0).map(x => x * 10);\nconst tenDuyNhat = new Set<string>([\"An\", \"An\", \"Bình\"]);\n\nconsole.log(chan, [...tenDuyNhat]);",
+      "output": "[ 20, 40 ] [ 'An', 'Bình' ]",
+      "tip": "`as const` tạo literal type sâu và biến mảng thành readonly tuple.",
+      "exercise": "Dùng `Map<string, number>` đếm tần suất từ trong một câu."
+    },
+    {
+      "title": "Type Guards & Assertion",
+      "level": "Nâng cao",
+      "summary": "Hàm kiểm tra kiểu trả về type predicate và toán tử satisfies.",
+      "code": "interface Xe { may: string; }\nfunction laXe(v: unknown): v is Xe {\n  return typeof v === \"object\" && v !== null && \"may\" in v;\n}\nconst vat: unknown = { may: \"Honda\", mau: \"đỏ\" };\nif (laXe(vat)) console.log(\"Xe máy:\", vat.may);\n\nconst mau = { nền: \"#111\", chữ: \"#fff\" } satisfies Record<string, string>;",
+      "output": "Xe máy: Honda",
+      "tip": "Tránh lạm dụng type assertion `as`; type guard an toàn hơn vì kiểm tra lúc chạy.",
+      "exercise": "Viết type guard `laMangSo(v: unknown): v is number[]`."
+    },
+    {
+      "title": "Async / await có kiểu",
+      "level": "Nâng cao",
+      "summary": "Promise<T>, async function và xử lý nhiều tác vụ song song.",
+      "code": "async function taiDuLieu(id: number): Promise<string> {\n  await new Promise(r => setTimeout(r, 30));\n  return `Dữ liệu ${id}`;\n}\nconst ketQua: string[] = await Promise.all([1, 2, 3].map(taiDuLieu));\nconsole.log(ketQua);",
+      "output": "[ 'Dữ liệu 1', 'Dữ liệu 2', 'Dữ liệu 3' ]",
+      "tip": "Dùng `Awaited<Promise<T>>` để lấy kiểu kết quả sau khi await.",
+      "exercise": "Định nghĩa kiểu `KetQuaAPI<T>` cho phản hồi có `data` và `error`."
+    },
+    {
+      "title": "Module & path alias",
+      "level": "Nâng cao",
+      "summary": "Tách file với import/export type và cấu hình alias trong tsconfig.",
+      "code": "// --- types.ts ---\nexport interface Todo { id: number; ten: string; xong: boolean; }\n\n// --- main.ts ---\nimport type { Todo } from \"./types\";\n\nconst danhSach: Todo[] = [{ id: 1, ten: \"Học TS\", xong: false }];\nconsole.log(danhSach[0].ten);",
+      "output": "Học TS",
+      "tip": "`import type` được xóa hoàn toàn khi biên dịch, tránh import vòng tròn không cần thiết.",
+      "exercise": "Cấu hình `paths: { \"@/*\": [\"src/*\"] }` và dùng alias trong project."
+    },
+    {
+      "title": "Fetch API có kiểu",
+      "level": "Nâng cao",
+      "summary": "Gọi API và ép kiểu dữ liệu trả về một cách an toàn.",
+      "code": "interface Repo { name: string; stargazers_count: number; }\nasync function layRepo(user: string): Promise<Repo[]> {\n  const res = await fetch(`https://api.github.com/users/${user}/repos`);\n  if (!res.ok) throw new Error(`HTTP ${res.status}`);\n  return (await res.json()) as Repo[];\n}\nconst repos = await layRepo(\"octocat\");\nconsole.log(repos[0]?.name);",
+      "output": "Hello-World",
+      "tip": "Để an toàn tuyệt đối, xác thực payload lúc chạy bằng Zod thay vì chỉ dùng `as`.",
+      "exercise": "Thêm hàm kiểm tra lúc chạy trước khi trả về Repo[]."
+    },
+    {
+      "title": "Dự án mini: Todo có kiểu",
+      "level": "Dự án",
+      "summary": "Xây ứng dụng Todo type-safe với interface, generic storage và union trạng thái.",
+      "code": "interface Todo { id: number; ten: string; xong: boolean; }\n\nclass TodoStore {\n  private danhSach: Todo[] = [];\n  them(ten: string): Todo {\n    const item: Todo = { id: this.danhSach.length + 1, ten, xong: false };\n    this.danhSach.push(item);\n    return item;\n  }\n  hoanThanh(id: number): void {\n    const item = this.danhSach.find(t => t.id === id);\n    if (item) item.xong = true;\n  }\n  tatCa(): readonly Todo[] { return this.danhSach; }\n}\nconst store = new TodoStore();\nstore.them(\"Học TypeScript\");\nstore.hoanThanh(1);\nconsole.log(store.tatCa());",
+      "output": "[ { id: 1, ten: 'Học TypeScript', xong: true } ]",
+      "tip": "Bật `noUncheckedIndexedAccess` để compiler nhắc xử lý trường hợp phần tử không tồn tại.",
+      "exercise": "Thêm phương thức `xoa(id)` và `loc(theo: 'tatca' | 'xong' | 'chua')`."
+    }
+  ],
+  "java": [
+    {
+      "title": "Hello, World! & cấu trúc chương trình",
+      "level": "Cơ bản",
+      "summary": "Mọi chương trình Java bắt đầu từ một class và phương thức main.",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Xin chào, thế giới!\");\n    }\n}",
+      "output": "Xin chào, thế giới!",
+      "tip": "Tên file phải trùng tên public class (Main.java). Chạy bằng `javac Main.java` rồi `java Main`.",
+      "exercise": "In thêm tên bạn và số phiên bản Java (`System.getProperty(\"java.version\")`)."
+    },
+    {
+      "title": "Biến & kiểu dữ liệu",
+      "level": "Cơ bản",
+      "summary": "Java là ngôn ngữ tĩnh: 8 kiểu nguyên thủy + String + suy luận kiểu với var.",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        String ten = \"Lan\";\n        int tuoi = 21;\n        double diem = 9.5;\n        boolean laSinhVien = true;\n        var thongBao = \"Chào \" + ten;\n        System.out.println(thongBao + \" | \" + tuoi + \" | \" + diem + \" | \" + laSinhVien);\n    }\n}",
+      "output": "Chào Lan | 21 | 9.5 | true",
+      "tip": "Dùng `var` cho biến cục bộ khi kiểu đã rõ từ vế phải; String là immutable.",
+      "exercise": "Khai báo hằng số PI bằng `final double PI = 3.14159;` và in ra."
+    },
+    {
+      "title": "Toán tử & biểu thức",
+      "level": "Cơ bản",
+      "summary": "Toán tử số học, chia nguyên, modulo và so sánh bằng equals() cho String.",
+      "code": "int a = 17, b = 5;\nSystem.out.println(a + b + \" \" + (a - b) + \" \" + a * b);\nSystem.out.println(a / b + \" \" + a % b);       // chia nguyên: 3, dư 2\nSystem.out.println((double) a / b);            // ép kiểu: 3.4\nSystem.out.println(\"Lan\".equals(\"Lan\"));       // so sánh nội dung",
+      "output": "22 12 85\n3 2\n3.4\ntrue",
+      "tip": "So sánh String bằng `.equals()`, KHÔNG dùng `==` (so sánh tham chiếu).",
+      "exercise": "Kiểm tra một số có chia hết cho 3 bằng toán tử `%`."
+    },
+    {
+      "title": "Điều kiện if / else & switch",
+      "level": "Cơ bản",
+      "summary": "Rẽ nhánh với if/else và switch expression hiện đại (Java 14+).",
+      "code": "double diem = 8.5;\nString xepLoai = diem >= 9 ? \"Xuất sắc\"\n               : diem >= 7 ? \"Khá\"\n               : \"Cần cố gắng\";\nSystem.out.println(xepLoai);\n\nint thang = 2;\nString mua = switch (thang) {\n    case 12, 1, 2 -> \"Đông\";\n    case 3, 4, 5  -> \"Xuân\";\n    default       -> \"Khác\";\n};\nSystem.out.println(mua);",
+      "output": "Khá\nĐông",
+      "tip": "Switch expression dùng `->` không cần `break` và có thể trả về giá trị.",
+      "exercise": "Dùng switch expression chuyển số 1–7 thành tên thứ trong tuần."
+    },
+    {
+      "title": "Vòng lặp for & for-each",
+      "level": "Cơ bản",
+      "summary": "Vòng lặp đếm và duyệt mảng/tập hợp bằng enhanced for.",
+      "code": "int tong = 0;\nfor (int i = 1; i <= 5; i++) tong += i;\nSystem.out.println(\"Tổng = \" + tong);\n\nString[] ten = {\"An\", \"Bình\", \"Chi\"};\nfor (String t : ten) System.out.println(\"Xin chào \" + t);",
+      "output": "Tổng = 15\nXin chào An\nXin chào Bình\nXin chào Chi",
+      "tip": "Enhanced for (`for (Type x : collection)`) không cho phép gán lại biến chỉ số.",
+      "exercise": "In bảng cửu chương của 7."
+    },
+    {
+      "title": "Vòng lặp while, break & continue",
+      "level": "Cơ bản",
+      "summary": "Lặp theo điều kiện với break và continue.",
+      "code": "int n = 5;\nwhile (n > 0) {\n    if (n == 3) { n--; continue; }\n    if (n == 1) break;\n    System.out.println(\"Đếm: \" + n);\n    n--;\n}",
+      "output": "Đếm: 5\nĐếm: 4\nĐếm: 2",
+      "tip": "Java cũng có `do { ... } while (condition);` chạy ít nhất một lần.",
+      "exercise": "Tính tổng các chữ số của một số nguyên bằng while."
+    },
+    {
+      "title": "Mảng (Array)",
+      "level": "Cơ bản",
+      "summary": "Mảng có kích thước cố định, thao tác qua java.util.Arrays.",
+      "code": "import java.util.Arrays;\n\nint[] diem = {9, 7, 8, 6};\nArrays.sort(diem);\nSystem.out.println(Arrays.toString(diem));\nSystem.out.println(\"TB = \" + Arrays.stream(diem).average().orElse(0));",
+      "output": "[6, 7, 8, 9]\nTB = 7.5",
+      "tip": "Mảng Java không tự thay đổi độ dài; cần danh sách động hãy dùng ArrayList.",
+      "exercise": "Tìm phần tử lớn nhất trong mảng không dùng Arrays.sort()."
+    },
+    {
+      "title": "ArrayList & HashMap",
+      "level": "Cơ bản",
+      "summary": "Collection động: danh sách có thứ tự và bảng băm key–value.",
+      "code": "import java.util.*;\n\nList<String> sv = new ArrayList<>(List.of(\"An\", \"Bình\"));\nsv.add(\"Chi\");\nSystem.out.println(sv);\n\nMap<String, Integer> diem = new HashMap<>();\ndiem.put(\"An\", 9);\ndiem.put(\"Bình\", 8);\nSystem.out.println(\"Dũng: \" + diem.getOrDefault(\"Dũng\", -1));\ndiem.forEach((k, v) -> System.out.println(k + \" -> \" + v));",
+      "output": "[An, Bình, Chi]\nDũng: -1\nAn -> 9\nBình -> 8",
+      "tip": "HashMap không đảm bảo thứ tự; cần thứ tự chèn dùng LinkedHashMap, cần sắp xếp dùng TreeMap.",
+      "exercise": "Đếm số lần xuất hiện của mỗi từ bằng HashMap."
+    },
+    {
+      "title": "Phương thức & tham số",
+      "level": "Cơ bản",
+      "summary": "Khai báo method static, nạp chồng (overload) và tham số biến đổi.",
+      "code": "public static int tong(int... so) {\n    int kq = 0;\n    for (int x : so) kq += x;\n    return kq;\n}\npublic static String chao(String ten) {\n    return \"Xin chào \" + ten + \"!\";\n}\nSystem.out.println(tong(1, 2, 3, 4));\nSystem.out.println(chao(\"Minh\"));",
+      "output": "10\nXin chào Minh!",
+      "tip": "Java truyền tham số theo giá trị; với object, tham chiếu được truyền theo giá trị.",
+      "exercise": "Nạp chồng phương thức `dienTich(double r)` và `dienTich(double w, double h)`."
+    },
+    {
+      "title": "Lambda & Functional Interface",
+      "level": "Trung cấp",
+      "summary": "Viết hàm ẩn danh ngắn gọn với `@FunctionalInterface`.",
+      "code": "@FunctionalInterface\ninterface TinhToan { int apDung(int a, int b); }\n\nTinhToan cong = (a, b) -> a + b;\nTinhToan nhan = (a, b) -> a * b;\nSystem.out.println(cong.apDung(7, 3) + \" | \" + nhan.apDung(7, 3));",
+      "output": "10 | 21",
+      "tip": "Java có sẵn nhiều functional interface: Predicate<T>, Function<T,R>, Consumer<T>, Supplier<T>.",
+      "exercise": "Dùng `Predicate<String>` kiểm tra chuỗi có chứa 'Java'."
+    },
+    {
+      "title": "Lớp & đối tượng (OOP)",
+      "level": "Trung cấp",
+      "summary": "Khai báo lớp, constructor, getter và phương thức instanceof.",
+      "code": "class NhanVien {\n    private final String ten;\n    private double luong;\n    NhanVien(String ten, double luong) { this.ten = ten; this.luong = luong; }\n    public String thongTin() {\n        return ten + \": \" + String.format(\"%,.0f\", luong) + \" VNĐ\";\n    }\n}\nSystem.out.println(new NhanVien(\"Minh\", 15_000_000).thongTin());",
+      "output": "Minh: 15,000,000 VNĐ",
+      "tip": "Dùng `record NhanVien(String ten, double luong)` nếu lớp chỉ chứa dữ liệu bất biến.",
+      "exercise": "Tạo record `ToaDo(double x, double y)` và phương thức khoảng cách."
+    },
+    {
+      "title": "Kế thừa, abstract & interface",
+      "level": "Trung cấp",
+      "summary": "extends, @Override, lớp trừu tượng và interface (triển khai nhiều).",
+      "code": "interface CoKeu { String keu(); }\nabstract class DongVat implements CoKeu {\n    public abstract String keu();\n}\nclass Cho extends DongVat {\n    @Override public String keu() { return \"Gâu gâu!\"; }\n}\nclass Meo extends DongVat {\n    @Override public String keu() { return \"Meo meo!\"; }\n}\nfor (CoKeu dv : new CoKeu[]{new Cho(), new Meo()}) System.out.println(dv.keu());",
+      "output": "Gâu gâu!\nMeo meo!",
+      "tip": "Java chỉ kế thừa 1 lớp cha nhưng một class có thể implements nhiều interface.",
+      "exercise": "Tạo interface `CoDienTich` và triển khai cho `HinhVuong`, `HinhTron`."
+    },
+    {
+      "title": "Xử lý ngoại lệ",
+      "level": "Trung cấp",
+      "summary": "try / catch / finally và try-with-resources để tự đóng tài nguyên.",
+      "code": "try {\n    int so = Integer.parseInt(\"abc\");\n    System.out.println(100 / so);\n} catch (NumberFormatException e) {\n    System.out.println(\"Lỗi định dạng: \" + e.getMessage());\n} catch (ArithmeticException e) {\n    System.out.println(\"Lỗi toán học: \" + e.getMessage());\n} finally {\n    System.out.println(\"Hoàn tất\");\n}",
+      "output": "Lỗi định dạng: For input string: \"abc\"\nHoàn tất",
+      "tip": "Checked exception phải được khai báo `throws` hoặc bắt; unchecked (RuntimeException) thì không bắt buộc.",
+      "exercise": "Dùng try-with-resources để đọc một file mà không cần gọi close()."
+    },
+    {
+      "title": "Đọc & ghi tệp (NIO.2)",
+      "level": "Trung cấp",
+      "summary": "java.nio.file.Files giúp đọc/ghi tệp chỉ với một dòng.",
+      "code": "import java.nio.file.*;\nimport java.io.IOException;\n\nPath p = Path.of(\"note.txt\");\nFiles.writeString(p, \"Dòng 1\\nDòng 2\");\nfor (String dong : Files.readAllLines(p)) {\n    System.out.println(\"-> \" + dong);\n}",
+      "output": "-> Dòng 1\n-> Dòng 2",
+      "tip": "Truyền `StandardCharsets.UTF_8` làm tham số cuối để đảm bảo mã hóa tiếng Việt.",
+      "exercise": "Đếm số dòng và số ký tự của một tệp văn bản."
+    },
+    {
+      "title": "Biểu thức chính quy",
+      "level": "Trung cấp",
+      "summary": "Pattern & Matcher tìm email và số điện thoại trong văn bản.",
+      "code": "import java.util.regex.*;\n\nString text = \"Liên hệ: minh@example.com hoặc 0901234567\";\nMatcher email = Pattern.compile(\"[\\\\w.-]+@[\\\\w.-]+\\\\.\\\\w+\").matcher(text);\nif (email.find()) System.out.println(\"Email: \" + email.group());\n\nMatcher dt = Pattern.compile(\"0\\\\d{9}\").matcher(text);\nwhile (dt.find()) System.out.println(\"Điện thoại: \" + dt.group());",
+      "output": "Email: minh@example.com\nĐiện thoại: 0901234567",
+      "tip": "Trong Java, backslash trong regex phải viết `\\\\d` trong chuỗi literal.",
+      "exercise": "Kiểm tra mật khẩu ≥ 8 ký tự có chữ và số bằng `String.matches()`."
+    },
+    {
+      "title": "Generics & Stream API",
+      "level": "Nâng cao",
+      "summary": "Lọc, biến đổi và gom nhóm collection theo phong cách functional.",
+      "code": "import java.util.stream.*;\nimport java.util.*;\n\nList<Integer> so = List.of(1, 2, 3, 4, 5, 6);\nList<Integer> chan = so.stream().filter(x -> x % 2 == 0).toList();\nint tong = so.stream().mapToInt(Integer::intValue).sum();\nSystem.out.println(chan + \" | Tổng: \" + tong);",
+      "output": "[2, 4, 6] | Tổng: 21",
+      "tip": "Generics (`<T>`) giúp collection an toàn kiểu lúc biên dịch, tránh ClassCastException.",
+      "exercise": "Dùng `Collectors.groupingBy` nhóm danh sách tên theo chữ cái đầu."
+    },
+    {
+      "title": "Đa luồng & CompletableFuture",
+      "level": "Nâng cao",
+      "summary": "Chạy tác vụ song song bằng ExecutorService hoặc CompletableFuture.",
+      "code": "import java.util.concurrent.*;\nimport java.util.List;\n\nCompletableFuture<String>[] tasks = new CompletableFuture[3];\nfor (int i = 0; i < 3; i++) {\n    int id = i;\n    tasks[i] = CompletableFuture.supplyAsync(() -> \"Dữ liệu \" + id);\n}\nSystem.out.println(CompletableFuture.allOf(tasks)\n    .thenApply(v -> List.of(tasks).stream().map(CompletableFuture::join).toList())\n    .join());",
+      "output": "[Dữ liệu 0, Dữ liệu 1, Dữ liệu 2]",
+      "tip": "Dùng `virtual threads` (Java 21) cho tác vụ I/O với chi phí rất thấp.",
+      "exercise": "Đo thời gian 5 tác vụ `Thread.sleep(200)` chạy tuần tự vs. song song."
+    },
+    {
+      "title": "Package, JAR & Maven",
+      "level": "Nâng cao",
+      "summary": "Tổ chức mã nguồn theo package và quản lý dự án với Maven/Gradle.",
+      "code": "// --- src/main/java/com/example/Main.java ---\npackage com.example;\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Chạy từ JAR!\");\n    }\n}\n// pom.xml khai báo <groupId>com.example</groupId>, <artifactId>app</artifactId>\n// Build: mvn package && java -jar target/app-1.0.jar",
+      "output": "Chạy từ JAR!",
+      "tip": "Quy ước package thường đảo tên miền: `com.congty.duan` để tránh xung đột tên.",
+      "exercise": "Tạo project Maven và đóng gói file JAR chạy được."
+    },
+    {
+      "title": "JSON & HTTP Client",
+      "level": "Nâng cao",
+      "summary": "Gọi REST API bằng java.net.http.HttpClient (Java 11+).",
+      "code": "import java.net.URI;\nimport java.net.http.*;\n\nvar request = HttpRequest.newBuilder(URI.create(\"https://httpbin.org/get\"))\n    .header(\"Accept\", \"application/json\").GET().build();\nvar response = HttpClient.newHttpClient()\n    .send(request, HttpResponse.BodyHandlers.ofString());\nSystem.out.println(response.statusCode());\nSystem.out.println(response.body().substring(0, 60));",
+      "output": "200\n{\n  \"args\": {}, \n  \"headers\": {\n    \"Accept\": \"application/json\", ",
+      "tip": "Với JSON phức tạp hãy thêm thư viện Jackson hoặc Gson qua Maven/Gradle.",
+      "exercise": "Gửi POST kèm JSON bằng HttpRequest.BodyPublishers.ofString()."
+    },
+    {
+      "title": "Dự án mini: Ứng dụng Todo",
+      "level": "Dự án",
+      "summary": "Kết hợp class, ArrayList, stream và record để quản lý công việc.",
+      "code": "import java.util.*;\n\nclass TodoApp {\n    record Todo(String ten, boolean xong) {}\n    private final List<Todo> danhSach = new ArrayList<>();\n\n    public void them(String ten) { danhSach.add(new Todo(ten, false)); }\n    public void hoanThanh(int stt) {\n        var t = danhSach.get(stt);\n        danhSach.set(stt, new Todo(t.ten(), true));\n    }\n    public void hienThi() {\n        for (int i = 0; i < danhSach.size(); i++) {\n            var t = danhSach.get(i);\n            System.out.printf(\"%d. [%s] %s%n\", i, t.xong() ? \"x\" : \" \", t.ten());\n        }\n    }\n}\nvar app = new TodoApp();\napp.them(\"Học Java\");\napp.hoanThanh(0);\napp.hienThi();",
+      "output": "0. [x] Học Java",
+      "tip": "Record bất biến nên muốn cập nhật trạng thái phải tạo bản mới bằng `set()`.",
+      "exercise": "Thêm phương thức `xoa(int stt)` và `demChuaXong()`."
+    }
+  ],
+  "cpp": [
+    {
+      "title": "Hello, World! & biên dịch",
+      "level": "Cơ bản",
+      "summary": "Chương trình C++ đầu tiên với iostream và lệnh biên dịch g++.",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"Xin chào, thế giới!\" << endl;\n    return 0;\n}",
+      "output": "Xin chào, thế giới!",
+      "tip": "Biên dịch: `g++ -std=c++20 main.cpp -o app && ./app`. Tránh `using namespace std` trong header.",
+      "exercise": "In ra kích thước bộ nhớ của `int`, `double` bằng `sizeof`."
+    },
+    {
+      "title": "Biến & kiểu dữ liệu",
+      "level": "Cơ bản",
+      "summary": "Kiểu nguyên thủy, std::string, auto, const và constinit/constexpr.",
+      "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string ten = \"Lan\";\n    int tuoi = 21;\n    double diem = 9.5;\n    bool laSV = true;\n    auto thongBao = \"Chào \" + ten;\n    constexpr double PI = 3.14159;\n    cout << thongBao << \" | \" << tuoi << \" | \" << diem << \" | \" << laSV << '\\n';\n}",
+      "output": "Chào Lan | 21 | 9.5 | 1",
+      "tip": "Ưu tiên `const`/`constexpr` và `auto` khi kiểu suy luận rõ ràng để code an toàn hơn.",
+      "exercise": "Khai báo biến `long long` và in giá trị lớn nhất bằng `numeric_limits`."
+    },
+    {
+      "title": "Toán tử & biểu thức",
+      "level": "Cơ bản",
+      "summary": "Toán tử số học, chia số nguyên, modulo và ép kiểu static_cast.",
+      "code": "int a = 17, b = 5;\ncout << a + b << ' ' << a - b << ' ' << a * b << '\\n';\ncout << a / b << ' ' << a % b << '\\n';              // 3, 2\ncout << static_cast<double>(a) / b << '\\n';         // 3.4\ncout << boolalpha << (a > b && b != 0) << '\\n';",
+      "output": "22 12 85\n3 2\n3.4\ntrue",
+      "tip": "Chia hai `int` trả về phần nguyên; dùng `static_cast<double>` trước khi chia để lấy số thập phân.",
+      "exercise": "Tính trung bình 3 số nguyên chính xác đến 2 chữ số thập phân."
+    },
+    {
+      "title": "Điều kiện if / switch",
+      "level": "Cơ bản",
+      "summary": "Rẽ nhánh with if/else và switch (C++17 có init-statement).",
+      "code": "double diem = 8.5;\nif (diem >= 9) cout << \"Xuất sắc\";\nelse if (diem >= 7) cout << \"Khá\";\nelse cout << \"Cần cố gắng\";\ncout << '\\n';\n\nswitch (int thang = 2; thang) {\n    case 12: case 1: case 2: cout << \"Đông\"; break;\n    default: cout << \"Khác\";\n}",
+      "output": "Khá\nĐông",
+      "tip": "Luôn viết `break` trong case để tránh rơi xuống case tiếp theo (fallthrough).",
+      "exercise": "Viết chương trình phân loại tam giác theo 3 cạnh."
+    },
+    {
+      "title": "Vòng lặp for & range-based for",
+      "level": "Cơ bản",
+      "summary": "For cổ điển và range-for duyệt container an toàn.",
+      "code": "int tong = 0;\nfor (int i = 1; i <= 5; ++i) tong += i;\ncout << \"Tổng = \" << tong << '\\n';\n\nfor (const string& ten : {\"An\", \"Bình\", \"Chi\"})\n    cout << \"Xin chào \" << ten << '\\n';",
+      "output": "Tổng = 15\nXin chào An\nXin chào Bình\nXin chào Chi",
+      "tip": "Dùng `const auto&` trong range-for để tránh sao chép đối tượng lớn.",
+      "exercise": "In bảng cửu chương của 7."
+    },
+    {
+      "title": "Vòng lặp while, break & continue",
+      "level": "Cơ bản",
+      "summary": "Lặp có điều kiện và điều khiển luồng.",
+      "code": "int n = 5;\nwhile (n > 0) {\n    if (n == 3) { --n; continue; }\n    if (n == 1) break;\n    cout << \"Đếm: \" << n << '\\n';\n    --n;\n}",
+      "output": "Đếm: 5\nĐếm: 4\nĐếm: 2",
+      "tip": "Ưu tiên `++i` hơn `i++` với iterator vì tránh tạo bản sao tạm.",
+      "exercise": "Tìm ước số lớn nhất chung của 24 và 18 bằng while."
+    },
+    {
+      "title": "Mảng & std::vector",
+      "level": "Cơ bản",
+      "summary": "Mảng C cố định và vector động — lựa chọn mặc định trong C++ hiện đại.",
+      "code": "#include <vector>\n#include <algorithm>\n#include <numeric>\n\nvector<int> diem{9, 7, 8, 6};\ndiem.push_back(10);\nsort(diem.begin(), diem.end());\nint tong = accumulate(diem.begin(), diem.end(), 0);\ncout << tong << \" | \" << diem.size() << '\\n';",
+      "output": "40 | 5",
+      "tip": "Dùng `std::array<T, N>` khi biết trước kích thước; `std::vector<T>` khi cần co giãn.",
+      "exercise": "Dùng `std::remove` + `erase` xóa các số chẵn khỏi vector."
+    },
+    {
+      "title": "std::map & unordered_map",
+      "level": "Cơ bản",
+      "summary": "Bảng từ điển: map sắp xếp theo key, unordered_map tra cứu O(1) trung bình.",
+      "code": "#include <map>\n#include <string>\n\nmap<string, int> diem{{\"An\", 9}, {\"Bình\", 8}};\ndiem[\"Chi\"] = 7;\nif (!diem.contains(\"Dũng\")) cout << \"Không có Dũng\\n\";\nfor (const auto& [ten, d] : diem)\n    cout << ten << \" -> \" << d << '\\n';",
+      "output": "Không có Dũng\nAn -> 9\nBình -> 8\nChi -> 7",
+      "tip": "`operator[]` tự tạo key nếu chưa có; dùng `.find()` hoặc `.contains()` để kiểm tra tồn tại.",
+      "exercise": "Đếm tần suất từ bằng `unordered_map<string, int>`."
+    },
+    {
+      "title": "Hàm & tham chiếu",
+      "level": "Cơ bản",
+      "summary": "Truyền tham số theo giá trị, tham chiếu (`&`), const tham chiếu và default argument.",
+      "code": "int tinhTong(const vector<int>& so) {\n    return accumulate(so.begin(), so.end(), 0);\n}\nvoid tangLen(int& x) { ++x; }\n\nint a = 5;\ntangLen(a);\ncout << a << \" | \" << tinhTong({1, 2, 3, 4}) << '\\n';",
+      "output": "6 | 10",
+      "tip": "Truyền `const T&` cho đối tượng lớn để vừa nhanh vừa không làm thay đổi bản gốc.",
+      "exercise": "Viết hàm `hoanDoi(int& a, int& b)` dùng `std::swap`."
+    },
+    {
+      "title": "Lambda & closure",
+      "level": "Trung cấp",
+      "summary": "Hàm ẩn danh với capture list `[=]`, `[&]`, `[x]` và std::function.",
+      "code": "#include <functional>\n\nint heSo = 10;\nauto nhanHeSo = [heSo](int x) { return x * heSo; };\nauto dem = [n = 0]() mutable { return ++n; };\n\ncout << nhanHeSo(7) << '\\n';\ncout << dem() << ' ' << dem() << ' ' << dem() << '\\n';",
+      "output": "70\n1 2 3",
+      "tip": "Luôn capture cụ thể `[&x]` thay vì `[&]` hoặc `[=]` để tránh dangling reference.",
+      "exercise": "Dùng lambda với `sort()` để sắp xếp vector<string> theo độ dài."
+    },
+    {
+      "title": "Class, constructor & RAII",
+      "level": "Trung cấp",
+      "summary": "Đóng gói dữ liệu, constructor, destructor và nguyên tắc RAII.",
+      "code": "class NhanVien {\n    string ten;\n    double luong;\npublic:\n    NhanVien(string t, double l) : ten(move(t)), luong(l) {}\n    void tangLuong(double phanTram) { luong *= 1 + phanTram / 100; }\n    void in() const { cout << ten << \": \" << luong << \" VNĐ\\n\"; }\n};\nNhanVien nv{\"Minh\", 15000000};\nnv.tangLuong(10);\nnv.in();",
+      "output": "Minh: 16500000 VNĐ",
+      "tip": "RAII: tài nguyên (file, mutex, memory) được gắn với vòng đời object và tự giải phóng ở destructor.",
+      "exercise": "Thêm destructor in thông báo và xem thứ tự hủy object."
+    },
+    {
+      "title": "Kế thừa & virtual",
+      "level": "Trung cấp",
+      "summary": "Đa hình qua virtual function, override và lớp trừu tượng.",
+      "code": "class DongVat {\npublic:\n    virtual ~DongVat() = default;\n    virtual string keu() const = 0;   // hàm thuần ảo\n};\nclass Cho : public DongVat {\npublic:\n    string keu() const override { return \"Gâu gâu!\"; }\n};\nclass Meo : public DongVat {\npublic:\n    string keu() const override { return \"Meo meo!\"; }\n};\nvector<unique_ptr<DongVat>> ds = {make_unique<Cho>(), make_unique<Meo>()};\nfor (const auto& dv : ds) cout << dv->keu() << '\\n';",
+      "output": "Gâu gâu!\nMeo meo!",
+      "tip": "Destructor của lớp cha nên là `virtual` nếu lớp có thể bị kế thừa và xóa qua con trỏ cha.",
+      "exercise": "Thêm lớp `Hinh` trừu tượng với `dienTich()` cho `Vuong` và `Tron`."
+    },
+    {
+      "title": "Ngoại lệ (Exception)",
+      "level": "Trung cấp",
+      "summary": "try / catch / throw với std::exception và các exception chuẩn.",
+      "code": "#include <stdexcept>\ntry {\n    int so = 0;\n    if (so == 0) throw runtime_error(\"Không thể chia cho 0\");\n    cout << 100 / so;\n} catch (const exception& e) {\n    cout << \"Lỗi: \" << e.what() << '\\n';\n}",
+      "output": "Lỗi: Không thể chia cho 0",
+      "tip": "Bắt theo `constexception&` để không cắt đứt thông tin của lớp con; dùng RAII thay vì catch để dọn tài nguyên.",
+      "exercise": "Ném `out_of_range` khi chỉ số vượt quá kích thước vector."
+    },
+    {
+      "title": "Đọc & ghi tệp (fstream)",
+      "level": "Trung cấp",
+      "summary": "ofstream / ifstream làm việc với tệp văn bản.",
+      "code": "#include <fstream>\n{\n    ofstream out(\"note.txt\");\n    out << \"Dòng 1\\nDòng 2\\n\";\n}\nifstream in(\"note.txt\");\nstring dong;\nwhile (getline(in, dong)) cout << \"-> \" << dong << '\\n';",
+      "output": "-> Dòng 1\n-> Dòng 2",
+      "tip": "fstream tự đóng tệp khi ra khỏi phạm vi (RAII); mở với `ios::app` để ghi nối thêm.",
+      "exercise": "Đếm số dòng trong một tệp bằng `getline`."
+    },
+    {
+      "title": "Biểu thức chính quy (std::regex)",
+      "level": "Trung cấp",
+      "summary": "Tìm mẫu email và số điện thoại bằng regex_iterator.",
+      "code": "#include <regex>\nstring text = \"Liên hệ: minh@example.com hoặc 0901234567\";\nregex dt(R\"(0\\d{9})\");\nfor (auto it = sregex_iterator(text.begin(), text.end(), dt);\n     it != sregex_iterator(); ++it)\n    cout << \"Điện thoại: \" << it->str() << '\\n';",
+      "output": "Điện thoại: 0901234567",
+      "tip": "Dùng raw string literal `R\"(...)\"` để không phải escape backslash trong regex.",
+      "exercise": "Thay tất cả khoảng trắng liên tiếp bằng một dấu cách với `regex_replace`."
+    },
+    {
+      "title": "Templates & STL Algorithms",
+      "level": "Nâng cao",
+      "summary": "Hàm tổng quát với template và thuật toán có sẵn trong <algorithm>.",
+      "code": "template <typename T>\nT lonNhat(const vector<T>& ds) {\n    return *max_element(ds.begin(), ds.end());\n}\nvector<int> so{3, 9, 2, 7};\ncout << lonNhat(so) << '\\n';\ncout << count_if(so.begin(), so.end(), [](int x){ return x % 2; }) << \" số lẻ\\n\";",
+      "output": "9\n2 số lẻ",
+      "tip": "C++20 dùng `std::ranges::max(ds)` ngắn hơn và an toàn hơn với container rỗng.",
+      "exercise": "Viết template `daoNguoc(vector<T>)` trả về vector mới đảo thứ tự."
+    },
+    {
+      "title": "Đa luồng & std::async",
+      "level": "Nâng cao",
+      "summary": "Chạy tác vụ song song với thread, mutex và future.",
+      "code": "#include <future>\n#include <mutex>\n\nmutex mtx;\nauto congViec = [&](int id) {\n    this_thread::sleep_for(50ms);\n    lock_guard<mutex> lock(mtx);\n    cout << \"Xong tác vụ \" << id << '\\n';\n};\nauto f1 = async(launch::async, congViec, 1);\nauto f2 = async(launch::async, congViec, 2);\nf1.get(); f2.get();",
+      "output": "Xong tác vụ 1\nXong tác vụ 2",
+      "tip": "Dùng `lock_guard`/`scoped_lock` để tự mở/khóa mutex an toàn trước mọi ngoại lệ.",
+      "exercise": "Tính tổng 1..1000000 bằng 4 luồng, mỗi luồng một đoạn."
+    },
+    {
+      "title": "Tách file, header & CMake",
+      "level": "Nâng cao",
+      "summary": "Tổ chức dự án với header guard và CMakeLists.txt.",
+      "code": "// --- tinhtoan.hpp ---\n#pragma once\nint tong(int a, int b);\n\n// --- tinhtoan.cpp ---\n#include \"tinhtoan.hpp\"\nint tong(int a, int b) { return a + b; }\n\n// --- CMakeLists.txt ---\ncmake_minimum_required(VERSION 3.20)\nproject(hoc_cpp LANGUAGES CXX)\nadd_executable(app main.cpp tinhtoan.cpp)\ntarget_compile_features(app PRIVATE cxx_std_20)",
+      "output": "Build: cmake -S . -B build && cmake --build build",
+      "tip": "Định nghĩa trong header, triển khai trong .cpp; `#pragma once` thay cho include guard thủ công.",
+      "exercise": "Thêm thư viện tĩnh `math_lib` vào CMake và link vào app."
+    },
+    {
+      "title": "JSON & HTTP (thư viện ngoài)",
+      "level": "Nâng cao",
+      "summary": "C++ không có JSON/HTTP trong thư viện chuẩn; dùng nlohmann/json + libcurl.",
+      "code": "#include <nlohmann/json.hpp>\nusing json = nlohmann::json;\n\njson duLieu = {{\"name\", \"Arena\"}, {\"lang\", \"C++\"}, {\"so\", 20}};\nstring chuoi = duLieu.dump(2);\ncout << chuoi << '\\n';\nauto docLai = json::parse(chuoi);\ncout << docLai[\"lang\"].get<string>() << '\\n';",
+      "output": "{\n  \"lang\": \"C++\",\n  \"name\": \"Arena\",\n  \"so\": 20\n}\nC++",
+      "tip": "Quản lý dependency bằng vcpkg, Conan hoặc CMake FetchContent.",
+      "exercise": "Đọc một file JSON danh sách người dùng và in tên từng người."
+    },
+    {
+      "title": "Dự án mini: Ứng dụng Todo",
+      "level": "Dự án",
+      "summary": "Gộp struct, vector, lambda và RAII vào ứng dụng quản lý công việc.",
+      "code": "struct Todo { string ten; bool xong = false; };\n\nclass TodoApp {\n    vector<Todo> danhSach;\npublic:\n    void them(string ten) { danhSach.push_back({move(ten), false}); }\n    void hoanThanh(size_t stt) { danhSach.at(stt).xong = true; }\n    void hienThi() const {\n        for (size_t i = 0; i < danhSach.size(); ++i)\n            cout << i << \". [\" << (danhSach[i].xong ? 'x' : ' ') << \"] \"\n                 << danhSach[i].ten << '\\n';\n    }\n};\nTodoApp app;\napp.them(\"Học C++\");\napp.them(\"Làm bài tập\");\napp.hoanThanh(0);\napp.hienThi();",
+      "output": "0. [x] Học C++\n1. [ ] Làm bài tập",
+      "tip": "Dùng `.at()` thay vì `[]` để ném `out_of_range` thay vì truy cập ngoài vùng nhớ.",
+      "exercise": "Thêm `xoa(size_t)` và lưu danh sách ra file JSON."
+    }
+  ],
+  "csharp": [
+    {
+      "title": "Hello, World! & cấu trúc project",
+      "level": "Cơ bản",
+      "summary": "Chương trình C# đầu tiên với top-level statements (.NET 6+).",
+      "code": "// dotnet new console -n HelloApp && dotnet run\nConsole.WriteLine(\"Xin chào, thế giới!\");",
+      "output": "Xin chào, thế giới!",
+      "tip": "Với phiên bản cũ hơn, bọc code trong `class Program { static void Main() { ... } }`.",
+      "exercise": "Tạo project console bằng `dotnet new console` và chạy thử."
+    },
+    {
+      "title": "Biến & kiểu dữ liệu",
+      "level": "Cơ bản",
+      "summary": "Kiểu giá trị, kiểu tham chiếu, var, nullable reference types.",
+      "code": "string ten = \"Lan\";\nint tuoi = 21;\ndouble diem = 9.5;\nbool laSV = true;\nvar thongBao = $\"Chào {ten}\";\nstring? khongCo = null;\n\nConsole.WriteLine($\"{thongBao} | {tuoi} | {diem} | {laSV}\");",
+      "output": "Chào Lan | 21 | 9.5 | True",
+      "tip": "Bật `<Nullable>enable</Nullable>` để compiler cảnh báo khi có thể bị NullReferenceException.",
+      "exercise": "Dùng kiểu `decimal` cho tiền tệ thay vì `double` và giải thích lý do."
+    },
+    {
+      "title": "Toán tử & null-conditional",
+      "level": "Cơ bản",
+      "summary": "Toán tử `??`, `?.`, `??=` giúp xử lý null gọn gàng.",
+      "code": "int a = 17, b = 5;\nConsole.WriteLine($\"{a / b} | {a % b} | {(double)a / b}\");\n\nstring? ten = null;\nConsole.WriteLine(ten?.ToUpper() ?? \"Chưa có tên\");\nint? diem = null;\ndiem ??= 10;\nConsole.WriteLine(diem);",
+      "output": "3 | 2 | 3.4\nChưa có tên\n10",
+      "tip": "`?.` trả về null nếu đối tượng bên trái là null, giúp tránh lỗi runtime.",
+      "exercise": "Dùng `??=` gán giá trị mặc định cho một biến `List<string>?`."
+    },
+    {
+      "title": "Điều kiện & switch expression",
+      "level": "Cơ bản",
+      "summary": "if/else và switch expression súc tích với pattern matching.",
+      "code": "double diem = 8.5;\nstring xepLoai = diem switch {\n    >= 9 => \"Xuất sắc\",\n    >= 7 => \"Khá\",\n    >= 5 => \"Trung bình\",\n    _    => \"Yếu\"\n};\nConsole.WriteLine(xepLoai);",
+      "output": "Khá",
+      "tip": "Switch expression hỗ trợ pattern: `>= 9`, `< 0`, loại kiểu, và `_` là nhánh mặc định.",
+      "exercise": "Dùng switch expression đổi số 1–7 thành tên thứ trong tuần."
+    },
+    {
+      "title": "Vòng lặp for & foreach",
+      "level": "Cơ bản",
+      "summary": "Duyệt chỉ số và duyệt phần tử trong mảng, List, Dictionary.",
+      "code": "int tong = 0;\nfor (int i = 1; i <= 5; i++) tong += i;\nConsole.WriteLine($\"Tổng = {tong}\");\n\nforeach (var ten in new[] { \"An\", \"Bình\", \"Chi\" })\n    Console.WriteLine($\"Xin chào {ten}\");",
+      "output": "Tổng = 15\nXin chào An\nXin chào Bình\nXin chào Chi",
+      "tip": "foreach dùng IEnumerator và tự giải phóng, an toàn hơn for khi duyệt collection.",
+      "exercise": "In bảng cửu chương của 7."
+    },
+    {
+      "title": "Vòng lặp while, break & continue",
+      "level": "Cơ bản",
+      "summary": "Lặp có điều kiện, thoát sớm và bỏ qua bước.",
+      "code": "int n = 5;\nwhile (n > 0) {\n    if (n == 3) { n--; continue; }\n    if (n == 1) break;\n    Console.WriteLine($\"Đếm: {n}\");\n    n--;\n}",
+      "output": "Đếm: 5\nĐếm: 4\nĐếm: 2",
+      "tip": "Có thể dùng `do { ... } while (...);` khi cần chạy ít nhất một lần.",
+      "exercise": "Tính tổng các chữ số của 2027 bằng while."
+    },
+    {
+      "title": "Mảng & List<T>",
+      "level": "Cơ bản",
+      "summary": "Mảng cố định và List<T> động với LINQ cơ bản.",
+      "code": "List<int> diem = new() { 9, 7, 8, 6 };\ndiem.Add(10);\ndiem.Sort();\nConsole.WriteLine(string.Join(\", \", diem));\nConsole.WriteLine($\"TB = {diem.Average():F2}\");",
+      "output": "6, 7, 8, 9, 10\nTB = 8.00",
+      "tip": "List<T> mặc định sức chứa 4 và tự mở rộng; nếu biết trước số phần tử hãy truyền capacity.",
+      "exercise": "Dùng `RemoveAll(x => x % 2 == 0)` xóa số chẵn khỏi List."
+    },
+    {
+      "title": "Dictionary<TKey, TValue>",
+      "level": "Cơ bản",
+      "summary": "Bảng băm tra cứu nhanh và an toàn với TryGetValue.",
+      "code": "var diem = new Dictionary<string, int> {\n    [\"An\"] = 9, [\"Bình\"] = 8\n};\ndiem[\"Chi\"] = 7;\nConsole.WriteLine(diem.TryGetValue(\"Dũng\", out int d) ? d : \"Không có\");\nforeach (var (ten, diemSo) in diem)\n    Console.WriteLine($\"{ten} -> {diemSo}\");",
+      "output": "Không có\nAn -> 9\nBình -> 8\nChi -> 7",
+      "tip": "Dùng `TryGetValue` thay vì `dict[key]` để không ném KeyNotFoundException.",
+      "exercise": "Đếm tần suất từ trong một câu bằng Dictionary."
+    },
+    {
+      "title": "Phương thức, params & out",
+      "level": "Cơ bản",
+      "summary": "Tham số tùy chọn, params, out/ref và expression-bodied member.",
+      "code": "int Tong(params int[] so) => so.Sum();\nstring Chao(string ten = \"bạn\") => $\"Xin chào {ten}!\";\n\nbool ThuDuocSo(string s, out int ketQua) => int.TryParse(s, out ketQua);\n\nConsole.WriteLine(Tong(1, 2, 3, 4) + \" | \" + Chao());\nif (ThuDuocSo(\"42\", out int n)) Console.WriteLine($\"N = {n * 2}\");",
+      "output": "10 | Xin chào bạn!\nN = 84",
+      "tip": "Từ C# 7 có thể khai báo biến ngay tại lời gọi: `int.TryParse(s, out var n)`.",
+      "exercise": "Viết hàm `TinhDienTich(double r = 1)` dùng tham số mặc định."
+    },
+    {
+      "title": "Delegate, Lambda & Event",
+      "level": "Trung cấp",
+      "summary": "Hàm như giá trị với Func<>, Action<> và closure.",
+      "code": "Func<int, int, int> cong = (a, b) => a + b;\nFunc<int, int> nhanHeSo(int k) => x => x * k;\n\nvar tang = nhanHeSo(2);\nConsole.WriteLine($\"{cong(7, 3)} | {tang(10)}\");",
+      "output": "10 | 20",
+      "tip": "Dùng `Func<T, TResult>` khi có trả về, `Action<T>` khi không trả về, `Predicate<T>` cho điều kiện.",
+      "exercise": "Tạo delegate `Action<string>` in ra chuỗi in hoa."
+    },
+    {
+      "title": "Class, Property & Record",
+      "level": "Trung cấp",
+      "summary": "Lớp với auto-property, init-only setter và record bất biến.",
+      "code": "class NhanVien {\n    public string Ten { get; init; } = \"\";\n    public decimal Luong { get; set; }\n    public string ThongTin() => $\"{Ten}: {Luong:N0} VNĐ\";\n}\nvar nv = new NhanVien { Ten = \"Minh\", Luong = 15_000_000m };\nConsole.WriteLine(nv.ThongTin());\n\nrecord Todo(string Ten, bool Xong = false);\nConsole.WriteLine(new Todo(\"Học C#\"));",
+      "output": "Minh: 15,000,000 VNĐ\nTodo { Ten = Học C#, Xong = False }",
+      "tip": "Record tự sinh equality theo giá trị, ToString đẹp và `with` để sao chép bất biến.",
+      "exercise": "Dùng `with` tạo bản sao Todo với `Xong = true`."
+    },
+    {
+      "title": "Kế thừa, interface & abstract",
+      "level": "Trung cấp",
+      "summary": "Đa hình với interface, lớp abstract và từ khóa override/virtual.",
+      "code": "interface ICoKeu { string Keu(); }\nabstract class DongVat : ICoKeu {\n    public abstract string Keu();\n}\nclass Cho : DongVat { public override string Keu() => \"Gâu gâu!\"; }\nclass Meo : DongVat { public override string Keu() => \"Meo meo!\"; }\n\nICoKeu[] ds = { new Cho(), new Meo() };\nforeach (var dv in ds) Console.WriteLine(dv.Keu());",
+      "output": "Gâu gâu!\nMeo meo!",
+      "tip": "C# 8+ hỗ trợ default interface method; interface có thể kế thừa nhiều interface.",
+      "exercise": "Tạo interface `IHinh` với `double DienTich()` và 2 lớp triển khai."
+    },
+    {
+      "title": "Xử lý ngoại lệ",
+      "level": "Trung cấp",
+      "summary": "try / catch / finally và filter `when`.",
+      "code": "try {\n    int so = int.Parse(\"abc\");\n    Console.WriteLine(100 / so);\n} catch (FormatException e) {\n    Console.WriteLine(\"Lỗi định dạng: \" + e.Message);\n} catch (DivideByZeroException) {\n    Console.WriteLine(\"Không thể chia cho 0\");\n} finally {\n    Console.WriteLine(\"Hoàn tất\");\n}",
+      "output": "Lỗi định dạng: The input string 'abc' was not in a correct format.\nHoàn tất",
+      "tip": "Dùng `using var` / `await using` cho tài nguyên thay vì tự viết finally đóng file.",
+      "exercise": "Bắt lỗi với `catch (Exception e) when (e is IOException)`."
+    },
+    {
+      "title": "Đọc & ghi tệp",
+      "level": "Trung cấp",
+      "summary": "Lớp File và FileStream trong System.IO.",
+      "code": "File.WriteAllText(\"note.txt\", \"Dòng 1\\nDòng 2\");\nforeach (var dong in File.ReadAllLines(\"note.txt\"))\n    Console.WriteLine($\"-> {dong}\");",
+      "output": "-> Dòng 1\n-> Dòng 2",
+      "tip": "Với file lớn hãy dùng `StreamReader` đọc từng dòng để không nạp toàn bộ vào RAM.",
+      "exercise": "Đếm số từ trong file văn bản bằng `File.ReadAllText`."
+    },
+    {
+      "title": "Biểu thức chính quy",
+      "level": "Trung cấp",
+      "summary": "Regex.Match và Regex.Matches để trích xuất dữ liệu.",
+      "code": "using System.Text.RegularExpressions;\n\nstring text = \"Liên hệ: minh@example.com hoặc 0901234567\";\nConsole.WriteLine(Regex.Match(text, @\"[\\w.-]+@[\\w.-]+\\.\\w+\").Value);\nforeach (Match m in Regex.Matches(text, @\"0\\d{9}\"))\n    Console.WriteLine(\"Điện thoại: \" + m.Value);",
+      "output": "minh@example.com\nĐiện thoại: 0901234567",
+      "tip": "Dùng verbatim string `@\"...\"` cho regex; thêm RegexOptions.Compiled nếu dùng lặp nhiều lần.",
+      "exercise": "Kiểm tra mật khẩu mạnh bằng một regex duy nhất."
+    },
+    {
+      "title": "LINQ & Generics",
+      "level": "Nâng cao",
+      "summary": "Truy vấn collection ngôn ngữ tích hợp: Where, Select, GroupBy, OrderBy.",
+      "code": "var so = new[] { 1, 2, 3, 4, 5, 6 };\nvar ketQua = so.Where(x => x % 2 == 0)\n               .Select(x => x * x)\n               .ToList();\nConsole.WriteLine(string.Join(\", \", ketQua));\nConsole.WriteLine($\"Tổng = {so.Sum()}\");",
+      "output": "4, 16, 36\nTổng = 21",
+      "tip": "LINQ dùng deferred execution: truy vấn chỉ chạy khi duyệt hoặc gọi ToList()/Count().",
+      "exercise": "Nhóm danh sách sinh viên theo năm học bằng GroupBy."
+    },
+    {
+      "title": "async / await & Task",
+      "level": "Nâng cao",
+      "summary": "Lập trình bất đồng bộ với Task<T> và Task.WhenAll.",
+      "code": "async Task<string> TaiDuLieu(int id) {\n    await Task.Delay(50);\n    return $\"Dữ liệu {id}\";\n}\nvar tasks = Enumerable.Range(1, 3).Select(TaiDuLieu);\nvar ketQua = await Task.WhenAll(tasks);\nConsole.WriteLine(string.Join(\", \", ketQua));",
+      "output": "Dữ liệu 1, Dữ liệu 2, Dữ liệu 3",
+      "tip": "Tránh `.Result` hoặc `.Wait()` trong ứng dụng UI/ASP.NET vì dễ gây deadlock; luôn await.",
+      "exercise": "So sánh thời gian 5 tác vụ Task.Delay tuần tự và Task.WhenAll."
+    },
+    {
+      "title": "Namespace, NuGet & cấu trúc solution",
+      "level": "Nâng cao",
+      "summary": "Tổ chức dự án .NET và cài thư viện qua NuGet.",
+      "code": "// --- Models/Todo.cs ---\nnamespace HocCSharp.Models;\npublic record Todo(string Ten, bool Xong = false);\n\n// --- Program.cs ---\nusing HocCSharp.Models;\nConsole.WriteLine(new Todo(\"Học C#\"));\n\n// Cài gói: dotnet add package Newtonsoft.Json",
+      "output": "Todo { Ten = Học C#, Xong = False }",
+      "tip": "Solution (.sln) chứa nhiều project; `dotnet build` / `dotnet test` chạy toàn bộ.",
+      "exercise": "Tạo solution với 1 class library và 1 console app tham chiếu tới nó."
+    },
+    {
+      "title": "JSON & HttpClient",
+      "level": "Nâng cao",
+      "summary": "Serialize JSON bằng System.Text.Json và gọi API với IHttpClientFactory.",
+      "code": "using System.Net.Http.Json;\n\nusing var client = new HttpClient();\nvar noiDung = new { name = \"Arena\", lang = \"C#\" };\nvar res = await client.PostAsJsonAsync(\"https://httpbin.org/post\", noiDung);\nvar json = await res.Content.ReadAsStringAsync();\nConsole.WriteLine(res.StatusCode);",
+      "output": "OK",
+      "tip": "Trong ASP.NET Core hãy đăng ký `AddHttpClient()` để tận dụng connection pooling và xử lý DNS cũ.",
+      "exercise": "Deserialize phản hồi thành class C# với `ReadFromJsonAsync<T>()`."
+    },
+    {
+      "title": "Dự án mini: Ứng dụng Todo",
+      "level": "Dự án",
+      "summary": "Kết hợp record, List<T>, LINQ và phương thức mở rộng.",
+      "code": "class TodoApp {\n    private readonly List<Todo> _viec = new();\n    public void Them(string ten) => _viec.Add(new Todo(ten));\n    public void HoanThanh(int stt) => _viec[stt] = _viec[stt] with { Xong = true };\n    public void HienThi() {\n        for (int i = 0; i < _viec.Count; i++)\n            Console.WriteLine($\"{i}. [{( _viec[i].Xong ? \"x\" : \" \") }] {_viec[i].Ten}\");\n    }\n    public int ChuaXong => _viec.Count(t => !t.Xong);\n}\nvar app = new TodoApp();\napp.Them(\"Học C#\");\napp.Them(\"Làm bài tập\");\napp.HoanThanh(0);\napp.HienThi();\nConsole.WriteLine($\"Còn {app.ChuaXong} việc\");",
+      "output": "0. [x] Học C#\n1. [ ] Làm bài tập\nCòn 1 việc",
+      "tip": "Tách lớp, interface `ITodoStore` và implementation file/JSON để dễ unit test.",
+      "exercise": "Thêm `Xoa(int stt)` và lưu danh sách thành file JSON."
+    }
+  ],
+  "go": [
+    {
+      "title": "Hello, World! & package main",
+      "level": "Cơ bản",
+      "summary": "Chương trình Go tối giản: package, imports và hàm main.",
+      "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    fmt.Println(\"Xin chào, thế giới!\")\n}",
+      "output": "Xin chào, thế giới!",
+      "tip": "Chạy bằng `go run main.go`; mọi thực thi đều bắt đầu tại `func main()` trong `package main`.",
+      "exercise": "In ra tên bạn và kiểm tra phiên bản Go bằng `go version`."
+    },
+    {
+      "title": "Biến, kiểu & zero value",
+      "level": "Cơ bản",
+      "summary": "Khai báo `var`, suy luận `:=`, hằng `const` và giá trị mặc định của kiểu.",
+      "code": "package main\nimport \"fmt\"\n\nfunc main() {\n    var ten string = \"Lan\"\n    tuoi := 21              // suy luận int\n    const PI = 3.14159\n    var chuaGan int         // zero value = 0\n    fmt.Println(ten, tuoi, PI, chuaGan)\n}",
+      "output": "Lan 21 3.14159 0",
+      "tip": "Go không có biến chưa khởi tạo: mọi biến đều có zero value (0, \"\", false, nil).",
+      "exercise": "Khai báo bool, float64 và slice chưa gán giá trị rồi in ra."
+    },
+    {
+      "title": "Toán tử & kiểu chuyển đổi",
+      "level": "Cơ bản",
+      "summary": "Toán tử số học, logic và ép kiểu tường minh (không ép ngầm).",
+      "code": "a, b := 17, 5\nfmt.Println(a+b, a-b, a*b, a/b, a%b)\nfmt.Println(float64(a)/float64(b))\nfmt.Println(a > b && b != 0)",
+      "output": "22 12 85 3 2\n3.4\ntrue",
+      "tip": "Go không tự chuyển `int` sang `float64`; phải gọi `float64(x)` tường minh.",
+      "exercise": "Tính trung bình của 3 số int và in 2 chữ số thập phân."
+    },
+    {
+      "title": "Điều kiện if & switch",
+      "level": "Cơ bản",
+      "summary": "if có init statement và switch không cần break.",
+      "code": "diem := 8.5\nvar xepLoai string\nif diem >= 9 {\n    xepLoai = \"Xuất sắc\"\n} else if diem >= 7 {\n    xepLoai = \"Khá\"\n} else {\n    xepLoai = \"Cần cố gắng\"\n}\nfmt.Println(xepLoai)\n\nswitch thang := 2; thang {\ncase 12, 1, 2:\n    fmt.Println(\"Đông\")\ndefault:\n    fmt.Println(\"Khác\")\n}",
+      "output": "Khá\nĐông",
+      "tip": "Init statement trong `if` rất hay dùng với lỗi: `if err := f(); err != nil { ... }`.",
+      "exercise": "Dùng if init statement kiểm tra `strconv.Atoi(\"42\")`."
+    },
+    {
+      "title": "Vòng lặp for & range",
+      "level": "Cơ bản",
+      "summary": "Go chỉ có một từ khóa `for` cho mọi dạng lặp, kết hợp `range`.",
+      "code": "tong := 0\nfor i := 1; i <= 5; i++ {\n    tong += i\n}\nfmt.Println(\"Tổng =\", tong)\n\nfor i, ten := range []string{\"An\", \"Bình\", \"Chi\"} {\n    fmt.Printf(\"%d: %s\\n\", i, ten)\n}",
+      "output": "Tổng = 15\n0: An\n1: Bình\n2: Chi",
+      "tip": "Dùng `_` bỏ qua chỉ số hoặc giá trị: `for _, ten := range danhSach`.",
+      "exercise": "Duyệt map bằng range và in từng cặp key–value."
+    },
+    {
+      "title": "break, continue & label",
+      "level": "Cơ bản",
+      "summary": "Điều khiển vòng lặp, kể cả thoát vòng lặp ngoài bằng nhãn.",
+      "code": "n := 5\nfor n > 0 {\n    if n == 3 { n--; continue }\n    if n == 1 { break }\n    fmt.Println(\"Đếm:\", n)\n    n--\n}\n\nNgoai:\nfor i := 0; i < 3; i++ {\n    for j := 0; j < 3; j++ {\n        if i*j > 2 { break Ngoai }\n    }\n}",
+      "output": "Đếm: 5\nĐếm: 4\nĐếm: 2",
+      "tip": "Go không có `while`: `for điều_kiện {}` tương đương while.",
+      "exercise": "In các số nguyên tố từ 2 đến 20 dùng `break Ngoai`."
+    },
+    {
+      "title": "Mảng & Slice",
+      "level": "Cơ bản",
+      "summary": "Mảng kích thước cố định và slice động — kiểu dùng hàng ngày trong Go.",
+      "code": "var mang [3]int = [3]int{1, 2, 3}\nsl := []string{\"An\", \"Bình\"}\nsl = append(sl, \"Chi\")\nfmt.Println(mang, sl, sl[1:3], len(sl))",
+      "output": "[1 2 3] [An Bình Chi] [Bình Chi] 3",
+      "tip": "Slice là view trên mảng bên dưới; `append` có thể cấp phát mảng mới khi vượt capacity.",
+      "exercise": "Viết hàm `daoNguoc(s []int) []int` không làm thay đổi slice gốc."
+    },
+    {
+      "title": "Map",
+      "level": "Cơ bản",
+      "summary": "Bảng băm key–value với comma-ok idiom để kiểm tra tồn tại.",
+      "code": "diem := map[string]float64{\"An\": 9, \"Bình\": 7.5}\ndiem[\"Chi\"] = 8\nif d, ok := diem[\"Dũng\"]; ok {\n    fmt.Println(\"Điểm:\", d)\n} else {\n    fmt.Println(\"Không có Dũng\")\n}\ndelete(diem, \"Bình\")\nfmt.Println(diem)",
+      "output": "Không có Dũng\nmap[An:9 Chi:8]",
+      "tip": "Map không có thứ tự cố định; khởi tạo bằng `make(map[string]int)` hoặc map literal.",
+      "exercise": "Đếm tần suất từ trong một câu bằng map[string]int."
+    },
+    {
+      "title": "Hàm & nhiều giá trị trả về",
+      "level": "Cơ bản",
+      "summary": "Go cho phép trả về nhiều giá trị — thường là (kết quả, error).",
+      "code": "func chia(a, b float64) (float64, error) {\n    if b == 0 {\n        return 0, fmt.Errorf(\"không thể chia cho 0\")\n    }\n    return a / b, nil\n}\nkq, err := chia(10, 4)\nif err != nil {\n    fmt.Println(\"Lỗi:\", err)\n} else {\n    fmt.Println(\"Kết quả:\", kq)\n}",
+      "output": "Kết quả: 2.5",
+      "tip": "Quy ước Go: lỗi luôn là giá trị trả về cuối cùng và được xử lý ngay tại nơi gọi.",
+      "exercise": "Viết hàm `minMax([]int) (int, int)` trả về giá trị nhỏ nhất và lớn nhất."
+    },
+    {
+      "title": "Function value & closure",
+      "level": "Trung cấp",
+      "summary": "Hàm là giá trị hạng nhất, có thể truyền và ghi nhớ biến môi trường.",
+      "code": "func taoBoDem() func() int {\n    dem := 0\n    return func() int {\n        dem++\n        return dem\n    }\n}\ntang := taoBoDem()\nfmt.Println(tang(), tang(), tang())",
+      "output": "1 2 3",
+      "tip": "Closure được dùng nhiều trong middleware HTTP và goroutine; cẩn thận bắt biến vòng lặp (Go 1.22 đã sửa).",
+      "exercise": "Viết hàm `taoHeSo(k int) func(int) int` nhân đầu vào với k."
+    },
+    {
+      "title": "Struct & phương thức",
+      "level": "Trung cấp",
+      "summary": "Struct gom dữ liệu; method gắn hành vi qua receiver.",
+      "code": "type NhanVien struct {\n    Ten   string\n    Luong float64\n}\nfunc (n NhanVien) ThongTin() string {\n    return fmt.Sprintf(\"%s: %.0f VNĐ\", n.Ten, n.Luong)\n}\nfunc (n *NhanVien) TangLuong(phanTram float64) {\n    n.Luong *= 1 + phanTram/100\n}\nnv := NhanVien{Ten: \"Minh\", Luong: 15_000_000}\nnv.TangLuong(10)\nfmt.Println(nv.ThongTin())",
+      "output": "Minh: 16500000 VNĐ",
+      "tip": "Dùng receiver con trỏ `*T` khi method cần sửa đối tượng; Go tự chuyển `nv` thành `&nv`.",
+      "exercise": "Thêm struct `HinhChuNhat` với method `DienTich()`."
+    },
+    {
+      "title": "Interface & embedding",
+      "level": "Trung cấp",
+      "summary": "Interface ngầm định (duck typing) và nhúng struct để tái sử dụng.",
+      "code": "type CoKeu interface { Keu() string }\ntype Cho struct{}\nfunc (Cho) Keu() string { return \"Gâu gâu!\" }\ntype Meo struct{}\nfunc (Meo) Keu() string { return \"Meo meo!\" }\n\nvar ds []CoKeu = []CoKeu{Cho{}, Meo{}}\nfor _, dv := range ds {\n    fmt.Println(dv.Keu())\n}",
+      "output": "Gâu gâu!\nMeo meo!",
+      "tip": "Go không cần `implements`: một kiểu thỏa interface khi nó có đủ phương thức yêu cầu.",
+      "exercise": "Định nghĩa interface `Reader` với `Doc()` và triển khai cho 2 struct."
+    },
+    {
+      "title": "Xử lý lỗi & panic/recover",
+      "level": "Trung cấp",
+      "summary": "Lỗi là giá trị bình thường; errors.Is/As để kiểm tra và panic chỉ cho lỗi không thể phục hồi.",
+      "code": "var ErrChiaChoKhong = errors.New(\"không thể chia cho 0\")\n\nfunc chia(a, b int) (int, error) {\n    if b == 0 { return 0, ErrChiaChoKhong }\n    return a / b, nil\n}\n_, err := chia(10, 0)\nif errors.Is(err, ErrChiaChoKhong) {\n    fmt.Println(\"Bắt đúng lỗi:\", err)\n}",
+      "output": "Bắt đúng lỗi: không thể chia cho 0",
+      "tip": "Không lạm dụng panic/recover; chỉ dùng cho bugs nghiêm trọng hoặc ranh giới goroutine.",
+      "exercise": "Bọc lỗi bằng `fmt.Errorf(\"chia: %w\", err)` và kiểm tra bằng errors.Is."
+    },
+    {
+      "title": "Đọc & ghi tệp",
+      "level": "Trung cấp",
+      "summary": "os.ReadFile / os.WriteFile và bufio.Scanner cho tệp lớn.",
+      "code": "data := []byte(\"Dòng 1\\nDòng 2\\n\")\nif err := os.WriteFile(\"note.txt\", data, 0644); err != nil {\n    log.Fatal(err)\n}\nnoiDung, _ := os.ReadFile(\"note.txt\")\nsc := bufio.NewScanner(bytes.NewReader(noiDung))\nfor sc.Scan() {\n    fmt.Println(\"->\", sc.Text())\n}",
+      "output": "-> Dòng 1\n-> Dòng 2",
+      "tip": "Luôn kiểm tra `err` từ các hàm I/O; dùng `defer file.Close()` để đóng tệp.",
+      "exercise": "Đọc file theo từng dòng bằng `os.Open` + `bufio.Scanner`."
+    },
+    {
+      "title": "Biểu thức chính quy (regexp)",
+      "level": "Trung cấp",
+      "summary": "Trích xuất email và số điện thoại bằng package regexp (RE2).",
+      "code": "text := \"Liên hệ: minh@example.com hoặc 0901234567\"\nemail := regexp.MustCompile(`[\\w.-]+@[\\w.-]+\\.\\w+`).FindString(text)\nsoDT := regexp.MustCompile(`0\\d{9}`).FindAllString(text, -1)\nfmt.Println(email, soDT)",
+      "output": "minh@example.com [0901234567]",
+      "tip": "Go dùng RE2: không hỗ trợ lookahead/lookbehind nhưng đảm bảo thời gian tuyến tính.",
+      "exercise": "Dùng ReplaceAllString chuẩn hóa khoảng trắng thừa thành 1 dấu cách."
+    },
+    {
+      "title": "Generics",
+      "level": "Nâng cao",
+      "summary": "Hàm và kiểu tổng quát từ Go 1.18 với type constraint.",
+      "code": "func dauTien[T any](ds []T) (T, bool) {\n    var zero T\n    if len(ds) == 0 { return zero, false }\n    return ds[0], true\n}\nfunc tong[T ~int | ~float64](ds []T) T {\n    var kq T\n    for _, v := range ds { kq += v }\n    return kq\n}\nfmt.Println(dauTien([]string{\"a\", \"b\"}))\nfmt.Println(tong([]int{1, 2, 3}))",
+      "output": "a true\n6",
+      "tip": "Dùng `~int` để chấp nhận cả kiểu định nghĩa mới có underlying là int.",
+      "exercise": "Viết generic `daoNguoc[T any](ds []T) []T`."
+    },
+    {
+      "title": "Goroutine & Channel",
+      "level": "Nâng cao",
+      "summary": "Concurrency nhẹ nhàng với goroutine, channel và sync.WaitGroup.",
+      "code": "var wg sync.WaitGroup\nketQua := make(chan string, 3)\n\nfor i := 1; i <= 3; i++ {\n    wg.Add(1)\n    go func(id int) {\n        defer wg.Done()\n        time.Sleep(50 * time.Millisecond)\n        ketQua <- fmt.Sprintf(\"Dữ liệu %d\", id)\n    }(i)\n}\nwg.Wait()\nclose(ketQua)\nfor k := range ketQua { fmt.Println(k) }",
+      "output": "Dữ liệu 1\nDữ liệu 2\nDữ liệu 3",
+      "tip": "Đừng quên truyền biến vòng lặp qua tham số (`func(id int)`) hoặc dùng Go 1.22+.",
+      "exercise": "Tính tổng 1..1000 chia cho 4 goroutine rồi gom qua channel."
+    },
+    {
+      "title": "Module, package & go test",
+      "level": "Nâng cao",
+      "summary": "Quản lý dependency bằng go.mod và viết unit test với testing.",
+      "code": "// go.mod: module hoc-go  |  go 1.22\n// --- utils/utils.go ---\npackage utils\nfunc LamSach(s string) string { return strings.TrimSpace(s) }\n\n// --- utils/utils_test.go ---\nfunc TestLamSach(t *testing.T) {\n    if got := LamSach(\"  hi  \"); got != \"hi\" {\n        t.Errorf(\"muốn 'hi', nhận '%s'\", got)\n    }\n}\n// Chạy: go test ./...",
+      "output": "ok  hoc-go/utils  0.002s",
+      "tip": "Tên hàm/kiểu viết hoa là export (public), viết thường là private trong package.",
+      "exercise": "Thêm test cho hàm `Tong([]int)` và chạy `go test -v ./...`."
+    },
+    {
+      "title": "JSON & net/http",
+      "level": "Nâng cao",
+      "summary": "Marshal/Unmarshal JSON và gọi REST API bằng thư viện chuẩn.",
+      "code": "duLieu := map[string]any{\"name\": \"Arena\", \"lang\": \"Go\"}\nbody, _ := json.Marshal(duLieu)\nresp, err := http.Post(\"https://httpbin.org/post\", \"application/json\", bytes.NewReader(body))\nif err != nil { log.Fatal(err) }\ndefer resp.Body.Close()\nvar ketQua map[string]any\njson.NewDecoder(resp.Body).Decode(&ketQua)\nfmt.Println(ketQua[\"json\"])",
+      "output": "map[lang:Go name:Arena]",
+      "tip": "Luôn `defer resp.Body.Close()` để tránh rò rỉ kết nối; đặt timeout cho http.Client.",
+      "exercise": "Dựng một HTTP server nhỏ với `http.HandleFunc` trả về JSON."
+    },
+    {
+      "title": "Dự án mini: Ứng dụng Todo",
+      "level": "Dự án",
+      "summary": "Gộp struct, slice, method, error và JSON thành ứng dụng Todo hoàn chỉnh.",
+      "code": "type Todo struct {\n    Ten  string `json:\"ten\"`\n    Xong bool   `json:\"xong\"`\n}\ntype TodoApp struct { danhSach []Todo }\n\nfunc (a *TodoApp) Them(ten string) {\n    a.danhSach = append(a.danhSach, Todo{Ten: ten})\n}\nfunc (a *TodoApp) HoanThanh(stt int) error {\n    if stt < 0 || stt >= len(a.danhSach) {\n        return fmt.Errorf(\"chỉ số %d ngoài phạm vi\", stt)\n    }\n    a.danhSach[stt].Xong = true\n    return nil\n}\nfunc (a *TodoApp) HienThi() {\n    for i, t := range a.danhSach {\n        dau := \" \"\n        if t.Xong { dau = \"x\" }\n        fmt.Printf(\"%d. [%s] %s\\n\", i, dau, t.Ten)\n    }\n}\napp := &TodoApp{}\napp.Them(\"Học Go\")\napp.HoanThanh(0)\napp.HienThi()",
+      "output": "0. [x] Học Go",
+      "tip": "Tag `json:\"ten\"` điều khiển tên khóa khi serialize; thêm API HTTP để thành full-stack app.",
+      "exercise": "Thêm method `Xoa(stt int) error` và lưu danh sách vào file JSON."
+    }
+  ],
+  "rust": [
+    {
+      "title": "Hello, World! & Cargo",
+      "level": "Cơ bản",
+      "summary": "Chương trình Rust đầu tiên và quy trình build bằng Cargo.",
+      "code": "fn main() {\n    println!(\"Xin chào, thế giới!\");\n}\n// cargo new hoc-rust && cargo run",
+      "output": "Xin chào, thế giới!",
+      "tip": "Cargo là trình quản lý dự án + dependency + test + build của Rust (`cargo build`, `cargo test`).",
+      "exercise": "Tạo project Cargo mới và in ra tên bạn."
+    },
+    {
+      "title": "Biến, kiểu & mutability",
+      "level": "Cơ bản",
+      "summary": "Mặc định bất biến, dùng `mut` để thay đổi; kiểu suy luận hoặc ghi rõ.",
+      "code": "fn main() {\n    let ten = \"Lan\";\n    let mut tuoi: u32 = 21;\n    tuoi += 1;\n    const PI: f64 = 3.14159;\n    let da_xong = true;\n    println!(\"{ten} {tuoi} {PI} {da_xong}\");\n}",
+      "output": "Lan 22 3.14159 true",
+      "tip": "Rust ưu tiên bất biến để dễ suy luận an toàn khi chạy đa luồng; `let mut` là ngoại lệ có chủ đích.",
+      "exercise": "Khai báo `let mut dem = 0;` rồi tăng thêm 5 và in ra."
+    },
+    {
+      "title": "Toán tử & kiểu số",
+      "level": "Cơ bản",
+      "summary": "Số nguyên i32/u32, số thực f64, toán tử và chuyển đổi `as`.",
+      "code": "let a: i32 = 17;\nlet b: i32 = 5;\nprintln!(\"{} {} {} {} {}\", a+b, a-b, a*b, a/b, a%b);\nprintln!(\"{:.2}\", a as f64 / b as f64);\nprintln!(\"{}\", a > b && b != 0);",
+      "output": "22 12 85 3 2\n3.40\ntrue",
+      "tip": "Mặc định số nguyên là i32, số thực là f64; Rust không tự ép kiểu giữa các kiểu số.",
+      "exercise": "Tính diện tích hình tròn bán kính 3.0 với PI = std::f64::consts::PI."
+    },
+    {
+      "title": "Điều kiện if & match",
+      "level": "Cơ bản",
+      "summary": "if là biểu thức trả về giá trị; match mạnh hơn switch.",
+      "code": "let diem = 8.5;\nlet xep_loai = if diem >= 9.0 {\n    \"Xuất sắc\"\n} else if diem >= 7.0 {\n    \"Khá\"\n} else {\n    \"Cần cố gắng\"\n};\nprintln!(\"{xep_loai}\");\n\nlet thang = 2;\nlet mua = match thang {\n    12 | 1 | 2 => \"Đông\",\n    3..=5 => \"Xuân\",\n    _ => \"Khác\",\n};\nprintln!(\"{mua}\");",
+      "output": "Khá\nĐông",
+      "tip": "Mọi nhánh của `if` trả về giá trị phải cùng kiểu; `match` bắt buộc phải bao phủ mọi trường hợp.",
+      "exercise": "Dùng match chuyển số 1–7 thành tên thứ."
+    },
+    {
+      "title": "Vòng lặp loop, while & for",
+      "level": "Cơ bản",
+      "summary": "Ba dạng lặp: loop vô hạn, while có điều kiện và for duyệt iterator.",
+      "code": "let mut tong = 0;\nfor i in 1..=5 { tong += i; }\nprintln!(\"Tổng = {tong}\");\n\nlet mut n = 3;\nwhile n > 0 {\n    println!(\"Đếm: {n}\");\n    n -= 1;\n}\nfor (i, ten) in [\"An\", \"Bình\"].iter().enumerate() {\n    println!(\"{i}: {ten}\");\n}",
+      "output": "Tổng = 15\nĐếm: 3\nĐếm: 2\nĐếm: 1\n0: An\n1: Bình",
+      "tip": "`1..5` không gồm 5, `1..=5` gồm 5; `loop` có thể trả về giá trị qua `break giá_trị`.",
+      "exercise": "Dùng loop + break tìm số nhỏ nhất chia hết cho 7 và lớn hơn 100."
+    },
+    {
+      "title": "break, continue & nhãn vòng lặp",
+      "level": "Cơ bản",
+      "summary": "Điều khiển vòng lặp và thoát vòng lặp ngoài bằng label.",
+      "code": "let mut n = 5;\nwhile n > 0 {\n    if n == 3 { n -= 1; continue; }\n    if n == 1 { break; }\n    println!(\"Đếm: {n}\");\n    n -= 1;\n}\n\n'ngoai: for i in 0..3 {\n    for j in 0..3 {\n        if i * j > 2 { break 'ngoai; }\n    }\n}",
+      "output": "Đếm: 5\nĐếm: 4\nĐếm: 2",
+      "tip": "Nhãn vòng lặp viết `'ten:` và dùng `break 'ten` / `continue 'ten`.",
+      "exercise": "Tìm cặp (i, j) đầu tiên có tổng bằng 5 bằng nhãn vòng lặp."
+    },
+    {
+      "title": "Mảng, Vector & Slice",
+      "level": "Cơ bản",
+      "summary": "Mảng kích thước tĩnh, Vec động và slice tham chiếu không sao chép.",
+      "code": "let mut diem: Vec<i32> = vec![9, 7, 8];\ndiem.push(6);\ndiem.sort();\nprintln!(\"{:?} | TB = {:.2}\", diem,\n         diem.iter().sum::<i32>() as f64 / diem.len() as f64);\nlet mot_so: &[i32] = &diem[1..3];\nprintln!(\"{mot_so:?}\");",
+      "output": "[6, 7, 8, 9] | TB = 7.50\n[7, 8]",
+      "tip": "Vec nằm trên heap nhưng biến điều khiển nằm trên stack; slice `&[T]` là borrow, không chiếm quyền sở hữu.",
+      "exercise": "Đếm số phần tử chẵn trong Vec bằng `.iter().filter(...).count()` (xem bài 10)."
+    },
+    {
+      "title": "HashMap",
+      "level": "Cơ bản",
+      "summary": "Bảng băm với Option<&V> khi tra cứu và entry API để cập nhật.",
+      "code": "use std::collections::HashMap;\n\nlet mut diem = HashMap::new();\ndiem.insert(\"An\", 9);\ndiem.insert(\"Bình\", 8);\n* diem.entry(\"Chi\").or_insert(0) += 1;\nprintln!(\"{:?}\", diem.get(\"Dũng\"));\nfor (ten, d) in &diem { println!(\"{ten} -> {d}\"); }",
+      "output": "None\nBình -> 8\nAn -> 9\nChi -> 1",
+      "tip": "`.get()` trả về `Option<&V>` bắt bạn xử lý trường hợp không tìm thấy — không có null trong Rust.",
+      "exercise": "Đếm tần suất từ bằng `entry(tu).and_modify(|c| *c += 1).or_insert(1)`."
+    },
+    {
+      "title": "Hàm & giá trị trả về",
+      "level": "Cơ bản",
+      "summary": "fn với kiểu tham số/trả về; biểu thức cuối là giá trị trả về.",
+      "code": "fn tong(so: &[i32]) -> i32 {\n    so.iter().sum()          // không có dấu ;\n}\nfn chao(ten: &str) -> String {\n    format!(\"Xin chào {ten}!\")\n}\nprintln!(\"{} | {}\", chao(\"Minh\"), tong(&[1, 2, 3, 4]));",
+      "output": "Xin chào Minh! | 10",
+      "tip": "Dùng `&str` cho tham số chuỗi (linh hoạt, không chiếm ownership) và `String` khi cần sở hữu.",
+      "exercise": "Viết hàm `tinh_dien_tich(r: f64) -> f64`."
+    },
+    {
+      "title": "Closure & Iterator",
+      "level": "Trung cấp",
+      "summary": "Hàm ẩn danh bắt biến môi trường và chuỗi xử lý iterator lazy.",
+      "code": "let he_so = 10;\nlet nhan = |x: i32| x * he_so;   // mượn he_so\nprintln!(\"{}\", nhan(7));\n\nlet ket_qua: Vec<i32> = (1..=6)\n    .filter(|x| x % 2 == 0)\n    .map(|x| nhan(x))\n    .collect();\nprintln!(\"{ket_qua:?}\");",
+      "output": "70\n[20, 40, 60]",
+      "tip": "Iterator trong Rust là lazy: chỉ tính khi gọi `.collect()`, `.sum()` hoặc vòng for.",
+      "exercise": "Tính tổng bình phương các số lẻ từ 1..=9 bằng iterator."
+    },
+    {
+      "title": "Struct & impl",
+      "level": "Trung cấp",
+      "summary": "Cấu trúc dữ liệu và phương thức; derive Debug/Clone để tiện dùng.",
+      "code": "#[derive(Debug)]\nstruct NhanVien {\n    ten: String,\n    luong: f64,\n}\nimpl NhanVien {\n    fn moi(ten: &str, luong: f64) -> Self {\n        Self { ten: ten.to_string(), luong }\n    }\n    fn tang_luong(&mut self, phan_tram: f64) {\n        self.luong *= 1.0 + phan_tram / 100.0;\n    }\n}\nlet mut nv = NhanVien::moi(\"Minh\", 15_000_000.0);\nnv.tang_luong(10.0);\nprintln!(\"{nv:?}\");",
+      "output": "NhanVien { ten: \"Minh\", luong: 16500000.0 }",
+      "tip": "`&self` mượn bất biến, `&mut self` mượn có thể thay đổi, `self` tiêu thụ đối tượng.",
+      "exercise": "Thêm phương thức `thong_tin(&self) -> String` format lương."
+    },
+    {
+      "title": "Enum, Option & Trait",
+      "level": "Trung cấp",
+      "summary": "Enum mang dữ liệu, Option thay null và Trait định nghĩa hành vi chung.",
+      "code": "enum KetQua { ThanhCong(String), ThatBai(u16) }\ntrait CoKeu { fn keu(&self) -> &'static str; }\n\nstruct Cho;\nstruct Meo;\nimpl CoKeu for Cho { fn keu(&self) -> &'static str { \"Gâu gâu!\" } }\nimpl CoKeu for Meo { fn keu(&self) -> &'static str { \"Meo meo!\" } }\n\nfn mo_ta(k: &KetQua) -> String {\n    match k {\n        KetQua::ThanhCong(s) => format!(\"OK: {s}\"),\n        KetQua::ThatBai(code) => format!(\"Lỗi {code}\"),\n    }\n}\nprintln!(\"{}\", mo_ta(&KetQua::ThanhCong(\"xong\".into())));\nprintln!(\"{}\", Cho.keu(), );",
+      "output": "OK: xong\nGâu gâu!",
+      "tip": "Option<T> = Some(T) | None giúp compiler bắt buộc bạn xử lý trường hợp thiếu dữ liệu.",
+      "exercise": "Thêm biến thể `DangTai` vào enum và xử lý trong match."
+    },
+    {
+      "title": "Xử lý lỗi với Result & ?",
+      "level": "Trung cấp",
+      "summary": "Result<T, E> và toán tử `?` lan truyền lỗi ngắn gọn.",
+      "code": "use std::fs;\n\nfn doc_so(duong: &str) -> Result<i32, Box<dyn std::error::Error>> {\n    let noi_dung = fs::read_to_string(duong)?;\n    let so = noi_dung.trim().parse::<i32>()?;\n    Ok(so)\n}\nmatch doc_so(\"khong_ton_tai.txt\") {\n    Ok(n) => println!(\"Số: {n}\"),\n    Err(e) => println!(\"Lỗi: {e}\"),\n}",
+      "output": "Lỗi: No such file or directory (os error 2)",
+      "tip": "Dùng `?` chỉ trong hàm trả về Result/Option; trong main có thể viết `fn main() -> Result<(), Box<dyn Error>>`.",
+      "exercise": "Viết hàm `chia(a: f64, b: f64) -> Result<f64, &'static str>` trả lỗi khi b == 0."
+    },
+    {
+      "title": "Đọc & ghi tệp (std::fs)",
+      "level": "Trung cấp",
+      "summary": "Read/write tệp với kiểm tra lỗi và BufReader cho tệp lớn.",
+      "code": "use std::fs::{self, File};\nuse std::io::{BufRead, BufReader};\n\nfs::write(\"note.txt\", \"Dòng 1\\nDòng 2\")?;\nlet file = File::open(\"note.txt\")?;\nfor dong in BufReader::new(file).lines() {\n    println!(\"-> {}\", dong?);\n}",
+      "output": "-> Dòng 1\n-> Dòng 2",
+      "tip": "BufReader đọc từng đoạn thay vì từng byte, nhanh hơn nhiều với tệp lớn.",
+      "exercise": "Đếm số dòng trong tệp bằng `BufReader::new(file).lines().count()`."
+    },
+    {
+      "title": "Biểu thức chính quy (crate regex)",
+      "level": "Trung cấp",
+      "summary": "Thêm `regex = \"1\"` vào Cargo.toml rồi trích xuất email, số điện thoại.",
+      "code": "use regex::Regex;\n\nlet text = \"Liên hệ: minh@example.com hoặc 0901234567\";\nlet email = Regex::new(r\"[\\w.-]+@[\\w.-]+\\.\\w+\").unwrap();\nlet sdt = Regex::new(r\"0\\d{9}\").unwrap();\nprintln!(\"{}\", email.find(text).unwrap().as_str());\nfor m in sdt.find_iter(text) { println!(\"{}\", m.as_str()); }",
+      "output": "minh@example.com\n0901234567",
+      "tip": "Biên dịch Regex một lần (lazy_static / OnceLock) nếu dùng trong vòng lặp để tránh tốn hiệu năng.",
+      "exercise": "Thay các khoảng trắng liên tiếp bằng một dấu cách với `replace_all`."
+    },
+    {
+      "title": "Generics & Lifetime cơ bản",
+      "level": "Nâng cao",
+      "summary": "Hàm tổng quát với trait bound và tham chiếu có lifetime.",
+      "code": "fn lon_nhat<T: PartialOrd + Copy>(ds: &[T]) -> Option<T> {\n    ds.iter().copied().max()\n}\nfn dau_tien<'a>(a: &'a str, b: &'a str) -> &'a str {\n    if a.len() >= b.len() { a } else { b }\n}\nprintln!(\"{:?}\", lon_nhat(&[3, 9, 2]));\nprintln!(\"{}\", dau_tien(\"học\", \"rust\"));",
+      "output": "Some(9)\nhọc",
+      "tip": "Lifetime `'a` đảm bảo tham chiếu trả về sống đủ lâu; compiler tự suy luận trong đa số trường hợp.",
+      "exercise": "Viết generic `dao_nguoc<T: Clone>(ds: &[T]) -> Vec<T>`."
+    },
+    {
+      "title": "Ownership & đa luồng an toàn",
+      "level": "Nâng cao",
+      "summary": "Borrow checker ngăn data race; chia sẻ qua Arc<Mutex<T>>.",
+      "code": "use std::sync::{Arc, Mutex};\nuse std::thread;\n\nlet dem = Arc::new(Mutex::new(0));\nlet mut xu_ly = Vec::new();\nfor _ in 0..4 {\n    let dem_clone = Arc::clone(&dem);\n    xu_ly.push(thread::spawn(move || {\n        *dem_clone.lock().unwrap() += 1;\n    }));\n}\nfor t in xu_ly { t.join().unwrap(); }\nprintln!(\"Tổng = {}\", *dem.lock().unwrap());",
+      "output": "Tổng = 4",
+      "tip": "Arc = Atomic Reference Counting (nhiều luồng sở hữu), Mutex = chỉ 1 luồng truy cập dữ liệu tại một thời điểm.",
+      "exercise": "Thử bỏ Mutex để xem borrow checker từ chối code lúc biên dịch."
+    },
+    {
+      "title": "Module, crate & Cargo.toml",
+      "level": "Nâng cao",
+      "summary": "Tách file thành module và quản lý dependency qua Cargo.",
+      "code": "// --- src/utils.rs ---\npub fn lam_sach(s: &str) -> String {\n    s.split_whitespace().collect::<Vec<_>>().join(\" \")\n}\n\n// --- src/main.rs ---\nmod utils;\nfn main() {\n    println!(\"{}\", utils::lam_sach(\"  Học   Rust  \"));\n}\n# Cargo.toml: [dependencies] serde = { version = \"1\", features = [\"derive\"] }",
+      "output": "Học Rust",
+      "tip": "`pub` mở quyền truy cập; `cargo add <crate>` thêm dependency vào Cargo.toml tự động.",
+      "exercise": "Tạo module `models` chứa struct Todo và import vào main.rs."
+    },
+    {
+      "title": "JSON & HTTP (serde + reqwest)",
+      "level": "Nâng cao",
+      "summary": "Serialize/Deserialize với serde và gọi API bất đồng bộ với reqwest.",
+      "code": "use serde::{Deserialize, Serialize};\n\n#[derive(Serialize, Deserialize, Debug)]\nstruct Payload { name: String, lang: String }\n\nlet p = Payload { name: \"Arena\".into(), lang: \"Rust\".into() };\nlet chuoi = serde_json::to_string(&p)?;\nlet doc_lai: Payload = serde_json::from_str(&chuoi)?;\nprintln!(\"{} -> {}\", doc_lai.name, doc_lai.lang);\n// HTTP: reqwest::Client::new().post(url).json(&p).send().await?.json().await?",
+      "output": "Arena -> Rust",
+      "tip": "Thêm `serde_json = \"1\"`, `reqwest = { version = \"0.12\", features = [\"json\"] }` và `tokio` cho async.",
+      "exercise": "Gọi GitHub API bằng reqwest trong `#[tokio::main]` và in tên repo đầu tiên."
+    },
+    {
+      "title": "Dự án mini: Ứng dụng Todo",
+      "level": "Dự án",
+      "summary": "Gộp struct, Vec, Option, Result và methods thành Todo CLI.",
+      "code": "#[derive(Debug)]\nstruct Todo { ten: String, xong: bool }\n\nstruct TodoApp { danh_sach: Vec<Todo> }\nimpl TodoApp {\n    fn them(&mut self, ten: &str) {\n        self.danh_sach.push(Todo { ten: ten.into(), xong: false });\n    }\n    fn hoan_thanh(&mut self, stt: usize) -> Result<(), String> {\n        let item = self.danh_sach.get_mut(stt)\n            .ok_or_else(|| format!(\"Không có việc #{stt}\"))?;\n        item.xong = true;\n        Ok(())\n    }\n    fn hien_thi(&self) {\n        for (i, t) in self.danh_sach.iter().enumerate() {\n            println!(\"{}. [{}] {}\", i, if t.xong { \"x\" } else { \" \" }, t.ten);\n        }\n    }\n}\nlet mut app = TodoApp { danh_sach: vec![] };\napp.them(\"Học Rust\");\napp.hoan_thanh(0).unwrap();\napp.hien_thi();",
+      "output": "0. [x] Học Rust",
+      "tip": "Dùng `.get_mut()` thay vì `[stt]` để tránh panic khi chỉ số không tồn tại.",
+      "exercise": "Thêm `xoa(stt)` và lưu/đọc danh sách từ file JSON với serde."
+    }
+  ],
+  "php": [
+    {
+      "title": "Hello, World! & cấu trúc file PHP",
+      "level": "Cơ bản",
+      "summary": "PHP nhúng trong HTML, bắt đầu bằng `<?php` và chạy qua server nội bộ.",
+      "code": "<?php\n// Chạy: php -S localhost:8000\necho \"Xin chào, thế giới!\";\n?>",
+      "output": "Xin chào, thế giới!",
+      "tip": "Dùng `php -S localhost:8000` để chạy server dev; `<?=` là viết tắt của `<?php echo`.",
+      "exercise": "Tạo index.php hiển thị tiêu đề HTML kèm ngày hiện tại."
+    },
+    {
+      "title": "Biến & kiểu dữ liệu",
+      "level": "Cơ bản",
+      "summary": "Biến bắt đầu bằng `$`, động kiểu, hỗ trợ type declaration.",
+      "code": "<?php\n$ten = \"Lan\";\n$tuoi = 21;\n$diem = 9.5;\n$laSinhVien = true;\n$khongCo = null;\n\necho \"$ten | $tuoi | $diem | \" . ($laSinhVien ? \"có\" : \"không\");\necho \" | \" . get_debug_type($khongCo);",
+      "output": "Lan | 21 | 9.5 | có | null",
+      "tip": "Bật `declare(strict_types=1);` ở đầu file để tránh ép kiểu ngầm khi gọi hàm.",
+      "exercise": "Khai báo hàm `tinhTong(int $a, int $b): int` và gọi thử."
+    },
+    {
+      "title": "Toán tử & so sánh nghiêm ngặt",
+      "level": "Cơ bản",
+      "summary": "`===` so sánh cả kiểu, `??` gán mặc định, `<=>` so sánh ba chiều.",
+      "code": "<?php\n$a = 17; $b = 5;\necho $a + $b, \" \", $a % $b, \" \", intdiv($a, $b), \"\\n\";\nvar_dump(\"5\" === 5, \"5\" == 5);\n$ten = null;\necho ($ten ?? \"Chưa có tên\"), \"\\n\";\necho (5 <=> 9);   // -1",
+      "output": "22 2 3\nbool(false) bool(true)\nChưa có tên\n-1",
+      "tip": "Luôn ưu tiên `===` / `!==`; `==` có nhiều quy tắc ép kiểu bất ngờ.",
+      "exercise": "Dùng `<=>` trong `usort()` để sắp xếp mảng số."
+    },
+    {
+      "title": "Điều kiện if & match",
+      "level": "Cơ bản",
+      "summary": "if/else/elseif và match expression (PHP 8.0).",
+      "code": "<?php\n$diem = 8.5;\n$xepLoai = match (true) {\n    $diem >= 9 => \"Xuất sắc\",\n    $diem >= 7 => \"Khá\",\n    default    => \"Cần cố gắng\",\n};\necho $xepLoai, \"\\n\";\n\n$thang = 2;\necho match ($thang) { 12, 1, 2 => \"Đông\", default => \"Khác\" };",
+      "output": "Khá\nĐông",
+      "tip": "match so sánh nghiêm ngặt (`===`) và không rơi xuống nhánh tiếp theo như switch.",
+      "exercise": "Viết chương trình kiểm tra năm nhuận."
+    },
+    {
+      "title": "Vòng lặp for & foreach",
+      "level": "Cơ bản",
+      "summary": "foreach là cách duyệt mảng và object idiomatic nhất trong PHP.",
+      "code": "<?php\n$tong = 0;\nfor ($i = 1; $i <= 5; $i++) $tong += $i;\necho \"Tổng = $tong\\n\";\n\nforeach ([\"An\", \"Bình\", \"Chi\"] as $i => $ten) {\n    echo \"$i: Xin chào $ten\\n\";\n}",
+      "output": "Tổng = 15\n0: Xin chào An\n1: Xin chào Bình\n2: Xin chào Chi",
+      "tip": "Dùng `foreach ($mang as $k => $v)` lấy cả khóa và giá trị.",
+      "exercise": "In bảng cửu chương của 7."
+    },
+    {
+      "title": "Vòng lặp while, break & continue",
+      "level": "Cơ bản",
+      "summary": "Lặp có điều kiện, thoát với break và bỏ qua với continue.",
+      "code": "<?php\n$n = 5;\nwhile ($n > 0) {\n    if ($n == 3) { $n--; continue; }\n    if ($n == 1) break;\n    echo \"Đếm: $n\\n\";\n    $n--;\n}",
+      "output": "Đếm: 5\nĐếm: 4\nĐếm: 2",
+      "tip": "do...while chạy ít nhất một lần, hữu ích khi cần xử lý ít nhất một bản ghi.",
+      "exercise": "Tính tổng các chữ số của 2027 bằng while."
+    },
+    {
+      "title": "Mảng (Indexed & Associative)",
+      "level": "Cơ bản",
+      "summary": "Mảng trong PHP vừa là danh sách, vừa là từ điển (ordered map).",
+      "code": "<?php\n$sinhVien = [\"An\", \"Bình\"];\n$sinhVien[] = \"Chi\";\n$diem = [\"An\" => 9, \"Bình\" => 7.5, \"Chi\" => 8];\n\necho $sinhVien[0], \" | \", count($diem), \"\\n\";\necho $diem[\"Dũng\"] ?? \"Không có Dũng\", \"\\n\";\nforeach ($diem as $ten => $d) echo \"$ten -> $d\\n\";",
+      "output": "An | 3\nKhông có Dũng\nAn -> 9\nBình -> 7.5\nChi -> 8",
+      "tip": "Mảng PHP giữ thứ tự chèn; dùng `array_key_exists()` để kiểm tra key có giá trị null.",
+      "exercise": "Đếm tần suất từ trong câu dùng mảng kết hợp."
+    },
+    {
+      "title": "Hàm xử lý mảng",
+      "level": "Cơ bản",
+      "summary": "array_map, array_filter, array_reduce và sắp xếp.",
+      "code": "<?php\n$so = [1, 2, 3, 4, 5, 6];\n$chan = array_filter($so, fn($x) => $x % 2 === 0);\n$binhPhuong = array_map(fn($x) => $x * $x, $chan);\n$tong = array_reduce($so, fn($a, $b) => $a + $b, 0);\nprint_r($binhPhuong);\necho \"Tổng: $tong\\n\";",
+      "output": "Array\n(\n    [0] => 4\n    [2] => 16\n    [3] => 36\n)\nTổng: 21",
+      "tip": "array_filter giữ lại khóa gốc; dùng `array_values()` nếu cần đánh số lại từ 0.",
+      "exercise": "Dùng `usort()` sắp xếp mảng associative theo điểm giảm dần."
+    },
+    {
+      "title": "Hàm, type hint & variadic",
+      "level": "Cơ bản",
+      "summary": "Khai báo kiểu tham số/trả về, tham số mặc định và `...$args`.",
+      "code": "<?php\ndeclare(strict_types=1);\nfunction tong(int ...$so): int {\n    return array_sum($so);\n}\nfunction chao(string $ten = \"bạn\"): string {\n    return \"Xin chào $ten!\";\n}\necho tong(1, 2, 3, 4), \" | \", chao();",
+      "output": "10 | Xin chào bạn!",
+      "tip": "Tham số/kiểu trả về có thể nullable: `?string $ten = null`.",
+      "exercise": "Viết hàm `dienTichHinhTron(float $r): float`."
+    },
+    {
+      "title": "Closure & Arrow function",
+      "level": "Trung cấp",
+      "summary": "Hàm ẩn danh, tự động bắt biến ngoài bằng `use` hoặc `fn` (PHP 7.4).",
+      "code": "<?php\nfunction taoBoDem(): Closure {\n    $dem = 0;\n    return function () use (&$dem): int {\n        return ++$dem;\n    };\n}\n$tang = taoBoDem();\necho $tang(), \" \", $tang(), \" \", $tang(), \"\\n\";\n\n$heSo = 10;\necho (fn($x) => $x * $heSo)(7);",
+      "output": "1 2 3\n70",
+      "tip": "`fn` bắt biến theo giá trị; closure `function () use (&$x)` cho phép bắt theo tham chiếu.",
+      "exercise": "Viết closure đếm số lần một hàm được gọi."
+    },
+    {
+      "title": "Class & đối tượng (OOP)",
+      "level": "Trung cấp",
+      "summary": "@property promotion (PHP 8), visibility và phương thức.",
+      "code": "<?php\nclass NhanVien {\n    public function __construct(\n        private string $ten,\n        private float $luong\n    ) {}\n    public function thongTin(): string {\n        return sprintf(\"%s: %s VNĐ\", $this->ten, number_format($this->luong));\n    }\n}\necho (new NhanVien(\"Minh\", 15_000_000))->thongTin();",
+      "output": "Minh: 15,000,000 VNĐ",
+      "tip": "Constructor property promotion giúp khai báo và gán property trong một dòng.",
+      "exercise": "Tạo lớp `HinhChuNhat` có `dienTich()` và `chuVi()`."
+    },
+    {
+      "title": "Kế thừa, Interface & Trait",
+      "level": "Trung cấp",
+      "summary": "extends, implements và trait để tái sử dụng code ngang hàng.",
+      "code": "<?php\ninterface CoKeu { public function keu(): string; }\ntrait CoTen {\n    public function ten(): string { return static::class; }\n}\nabstract class DongVat implements CoKeu { use CoTen; }\nclass Cho extends DongVat {\n    public function keu(): string { return \"Gâu gâu!\"; }\n}\nclass Meo extends DongVat {\n    public function keu(): string { return \"Meo meo!\"; }\n}\nforeach ([new Cho(), new Meo()] as $dv) echo $dv->keu(), \"\\n\";",
+      "output": "Gâu gâu!\nMeo meo!",
+      "tip": "PHP chỉ kế thừa một lớp cha nhưng có thể implements nhiều interface và dùng nhiều trait.",
+      "exercise": "Tạo trait `CoLog` ghi log khi một phương thức được gọi."
+    },
+    {
+      "title": "Xử lý ngoại lệ",
+      "level": "Trung cấp",
+      "summary": "try / catch / finally với Throwable và custom exception.",
+      "code": "<?php\ntry {\n    $so = (int)\"abc\";\n    if ($so === 0) throw new InvalidArgumentException(\"Không phải số hợp lệ\");\n    echo 100 / $so;\n} catch (InvalidArgumentException $e) {\n    echo \"Lỗi: \", $e->getMessage(), \"\\n\";\n} catch (Throwable $e) {\n    echo \"Lỗi khác: \", $e->getMessage(), \"\\n\";\n} finally {\n    echo \"Hoàn tất\\n\";\n}",
+      "output": "Lỗi: Không phải số hợp lệ\nHoàn tất",
+      "tip": "Mọi exception trong PHP đều implements Throwable; bắt cụ thể trước, bắt chung sau.",
+      "exercise": "Tạo lớp `LoiChiaChoKhong extends Exception` và ném nó khi b === 0."
+    },
+    {
+      "title": "Đọc & ghi tệp",
+      "level": "Trung cấp",
+      "summary": "file_put_contents / file_get_contents và fopen cho tệp lớn.",
+      "code": "<?php\nfile_put_contents(\"note.txt\", \"Dòng 1\\nDòng 2\", LOCK_EX);\n$noiDung = file_get_contents(\"note.txt\");\nforeach (explode(\"\\n\", $noiDung) as $dong) {\n    echo \"-> $dong\\n\";\n}",
+      "output": "-> Dòng 1\n-> Dòng 2",
+      "tip": "Dùng `FILE_APPEND | LOCK_EX` để ghi nối an toàn khi nhiều request cùng ghi một file.",
+      "exercise": "Đọc file theo từng dòng bằng `fopen()` + `fgets()` để tiết kiệm bộ nhớ."
+    },
+    {
+      "title": "Biểu thức chính quy (PCRE)",
+      "level": "Trung cấp",
+      "summary": "preg_match, preg_match_all và preg_replace.",
+      "code": "<?php\n$text = \"Liên hệ: minh@example.com hoặc 0901234567\";\npreg_match('/[\\w.-]+@[\\w.-]+\\.\\w+/', $text, $khop);\necho \"Email: $khop[0]\\n\";\npreg_match_all('/0\\d{9}/', $text, $ds);\nprint_r($ds[0]);",
+      "output": "Email: minh@example.com\nArray\n(\n    [0] => 0901234567\n)",
+      "tip": "Delimiter `/` có thể đổi sang `#` nếu regex chứa nhiều dấu gạch chéo (ví dụ URL).",
+      "exercise": "Chuẩn hóa khoảng trắng thừa bằng `preg_replace('/\\s+/', ' ', $s)`."
+    },
+    {
+      "title": "Namespace & Composer",
+      "level": "Nâng cao",
+      "summary": "Tổ chức code theo PSR-4 và quản lý thư viện bằng Composer.",
+      "code": "<?php\n// --- src/Models/Todo.php ---\nnamespace App\\Models;\nclass Todo {\n    public function __construct(public string $ten, public bool $xong = false) {}\n}\n// --- composer.json ---\n// \"autoload\": { \"psr-4\": { \"App\\\\\": \"src/\" } }\n\nrequire \"vendor/autoload.php\";\n$todo = new App\\Models\\Todo(\"Học PHP\");\necho $todo->ten;",
+      "output": "Học PHP",
+      "tip": "Chạy `composer install` sau khi clone project để tạo `vendor/autoload.php`.",
+      "exercise": "Cài thư viện `guzzlehttp/guzzle` qua `composer require` và dùng thử."
+    },
+    {
+      "title": "JSON & gọi API",
+      "level": "Nâng cao",
+      "summary": "json_encode/json_decode và gửi HTTP request với cURL hoặc Guzzle.",
+      "code": "<?php\n$duLieu = [\"name\" => \"Arena\", \"lang\" => \"PHP\"];\n$json = json_encode($duLieu, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);\necho $json, \"\\n\";\n$docLai = json_decode($json, true);\necho $docLai[\"lang\"];",
+      "output": "{\n    \"name\": \"Arena\",\n    \"lang\": \"PHP\"\n}\nPHP",
+      "tip": "Luôn dùng `JSON_UNESCAPED_UNICODE` để tiếng Việt không bị chuyển thành `\\uXXXX`.",
+      "exercise": "Dùng cURL gọi `https://httpbin.org/get` và decode phản hồi."
+    },
+    {
+      "title": "Form, Cookie & Session",
+      "level": "Nâng cao",
+      "summary": "Xử lý dữ liệu GET/POST an toàn và lưu trạng thái người dùng bằng session.",
+      "code": "<?php\nsession_start();\n$ten = trim($_POST[\"ten\"] ?? $_GET[\"ten\"] ?? \"khách\");\n$ten = htmlspecialchars($ten, ENT_QUOTES, \"UTF-8\");\n$_SESSION[\"luot_truy_cap\"] = ($_SESSION[\"luot_truy_cap\"] ?? 0) + 1;\n\necho \"Xin chào $ten! Lượt truy cập: \", $_SESSION[\"luot_truy_cap\"];",
+      "output": "Xin chào khách! Lượt truy cập: 1",
+      "tip": "Luôn escape dữ liệu khi in ra HTML (`htmlspecialchars`) để chống XSS; dùng prepared statement chống SQL injection.",
+      "exercise": "Tạo form POST đơn giản nhập tên và hiển thị lời chào an toàn."
+    },
+    {
+      "title": "Cơ sở dữ liệu với PDO",
+      "level": "Nâng cao",
+      "summary": "Kết nối MySQL/SQLite và dùng prepared statement an toàn.",
+      "code": "<?php\n$pdo = new PDO(\"sqlite::memory:\");\n$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);\n$pdo->exec(\"CREATE TABLE todos (id INTEGER PRIMARY KEY, ten TEXT)\");\n\n$stmt = $pdo->prepare(\"INSERT INTO todos (ten) VALUES (:ten)\");\n$stmt->execute([\"ten\" => \"Học PHP\"]);\nforeach ($pdo->query(\"SELECT * FROM todos\") as $row) {\n    echo $row[\"id\"], \": \", $row[\"ten\"];\n}",
+      "output": "1: Học PHP",
+      "tip": "Không bao giờ nối chuỗi người dùng vào SQL; luôn dùng `prepare()` + `execute()`.",
+      "exercise": "Thêm cột `xong` và viết câu lệnh UPDATE đánh dấu hoàn thành."
+    },
+    {
+      "title": "Dự án mini: Ứng dụng Todo",
+      "level": "Dự án",
+      "summary": "Gộp class, mảng, JSON và session thành ứng dụng Todo nhỏ.",
+      "code": "<?php\nsession_start();\n$_SESSION[\"todos\"] ??= [];\n\nfunction themTodo(string $ten): void {\n    $_SESSION[\"todos\"][] = [\"ten\" => $ten, \"xong\" => false];\n}\nfunction hienThi(): void {\n    foreach ($_SESSION[\"todos\"] as $i => $t) {\n        printf(\"%d. [%s] %s\\n\", $i, $t[\"xong\"] ? \"x\" : \" \", $t[\"ten\"]);\n    }\n}\nthemTodo(\"Học PHP\");\nthemTodo(\"Làm bài tập\");\n$_SESSION[\"todos\"][0][\"xong\"] = true;\nhienThi();",
+      "output": "0. [x] Học PHP\n1. [ ] Làm bài tập",
+      "tip": "Thay session bằng PDO để lưu dữ liệu lâu dài và chia sẻ giữa nhiều người dùng.",
+      "exercise": "Thêm xử lý POST thêm/xóa việc và chuyển sang lưu trong SQLite."
+    }
+  ],
+  "ruby": [
+    {
+      "title": "Hello, World! & irb",
+      "level": "Cơ bản",
+      "summary": "Ruby ưu tiên sự dễ đọc; chạy nhanh bằng `ruby main.rb` hoặc `irb`.",
+      "code": "# Chương trình Ruby đầu tiên\nputs \"Xin chào, thế giới!\"",
+      "output": "Xin chào, thế giới!",
+      "tip": "`puts` thêm xuống dòng, `print` không; `p` hiển thị dạng inspect để debug.",
+      "exercise": "Mở irb và thử `2 ** 10`, `\"học\".upcase`."
+    },
+    {
+      "title": "Biến & kiểu dữ liệu",
+      "level": "Cơ bản",
+      "summary": "Động kiểu, mọi thứ đều là object; symbol là kiểu đặc trưng của Ruby.",
+      "code": "ten = \"Lan\"\ntuoi = 21\ndiem = 9.5\nla_sv = true\ntrang_thai = :dang_hoc        # symbol\n\nputs \"#{ten} | #{tuoi} | #{diem} | #{la_sv} | #{trang_thai}\"\nputs ten.class",
+      "output": "Lan | 21 | 9.5 | true | dang_hoc\nString",
+      "tip": "Symbol `:ten` bất biến và tiết kiệm bộ nhớ, rất hay làm key Hash.",
+      "exercise": "In class của 5 object khác nhau bằng `.class`."
+    },
+    {
+      "title": "Toán tử & phép gán",
+      "level": "Cơ bản",
+      "summary": "Toán tử số học, so sánh, `&&`/`||` và `||=` gán khi nil/false.",
+      "code": "a, b = 17, 5\nputs \"#{a + b} #{a - b} #{a * b} #{a / b} #{a % b}\"\nputs (a.to_f / b)\nten = nil\nten ||= \"khách\"\nputs ten",
+      "output": "22 12 85 3 2\n3.4\nkhách",
+      "tip": "Chia hai số nguyên trả về số nguyên; gọi `.to_f` để chia thực.",
+      "exercise": "Dùng `||=` gán giá trị mặc định cho biến cấu hình."
+    },
+    {
+      "title": "Điều kiện if, unless & case",
+      "level": "Cơ bản",
+      "summary": "if/unless (phủ định tự nhiên) và case/when.",
+      "code": "diem = 8.5\nxep_loai = if diem >= 9\n             \"Xuất sắc\"\n           elsif diem >= 7\n             \"Khá\"\n           else\n             \"Cần cố gắng\"\n           end\nputs xep_loai\nputs \"Đậu\" unless diem < 5\n\nthang = 2\nputs case thang\n     when 12, 1, 2 then \"Đông\"\n     else \"Khác\"\n     end",
+      "output": "Khá\nĐậu\nĐông",
+      "tip": "Mọi cấu trúc trong Ruby đều là biểu thức trả về giá trị, kể cả if và case.",
+      "exercise": "Viết một dòng `unless` kiểm tra số khác 0 trước khi chia."
+    },
+    {
+      "title": "Vòng lặp for & each",
+      "level": "Cơ bản",
+      "summary": "Trong Ruby người ta dùng `.each` thay cho `for` để duyệt collection.",
+      "code": "tong = 0\n(1..5).each { |i| tong += i }\nputs \"Tổng = #{tong}\"\n\n[\"An\", \"Bình\", \"Chi\"].each_with_index do |ten, i|\n  puts \"#{i}: Xin chào #{ten}\"\nend",
+      "output": "Tổng = 15\n0: Xin chào An\n1: Xin chào Bình\n2: Xin chào Chi",
+      "tip": "Dùng `{ ... }` cho block ngắn, `do ... end` cho block nhiều dòng.",
+      "exercise": "In bảng cửu chương của 7 bằng `.each`."
+    },
+    {
+      "title": "while, until, break & next",
+      "level": "Cơ bản",
+      "summary": "Vòng lặp điều kiện với `next` (tương đương continue) và `break`.",
+      "code": "n = 5\nwhile n > 0\n  if n == 3\n    n -= 1\n    next\n  end\n  break if n == 1\n  puts \"Đếm: #{n}\"\n  n -= 1\nend",
+      "output": "Đếm: 5\nĐếm: 4\nĐếm: 2",
+      "tip": "`until n == 0` tương đương `while n != 0`; hậu tố `break if` rất có nhịp Ruby.",
+      "exercise": "Dùng `until` tìm số nguyên tố đầu tiên lớn hơn 50."
+    },
+    {
+      "title": "Array",
+      "level": "Cơ bản",
+      "summary": "Mảng động với <<, push, slice và các phương thức tiện lợi.",
+      "code": "sinh_vien = [\"An\", \"Bình\"]\nsinh_vien << \"Chi\"\nsinh_vien.insert(1, \"Dũng\")\nputs sinh_vien.inspect\nputs \"#{sinh_vien.first} | #{sinh_vien.last}\"\nputs sinh_vien[1..2].inspect\nputs sinh_vien.uniq.sort.inspect",
+      "output": "[\"An\", \"Dũng\", \"Bình\", \"Chi\"]\nAn | Chi\n[\"Dũng\", \"Bình\"]\n[\"An\", \"Bình\", \"Chi\", \"Dũng\"]",
+      "tip": "Chỉ số âm `arr[-1]` lấy phần tử cuối; `arr[1..2]` lấy đoạn bao gồm cả 2.",
+      "exercise": "Loại bỏ phần tử nil khỏi `[1, nil, 2, nil, 3]` bằng `.compact`."
+    },
+    {
+      "title": "Hash",
+      "level": "Cơ bản",
+      "summary": "Từ điển có thứ tự, key thường là symbol, truy cập an toàn với `fetch`.",
+      "code": "diem = { an: 9, binh: 7.5 }\ndiem[:chi] = 8\nputs diem.fetch(:dung, \"Không có\")\ndiem.each { |ten, d| puts \"#{ten} -> #{d}\" }\nputs diem.key(9)",
+      "output": "Không có\nan -> 9\nbinh -> 7.5\nchi -> 8\nan",
+      "tip": "`hash[:key]` trả nil nếu thiếu key; `fetch(:key, default)` rõ ràng hơn.",
+      "exercise": "Đếm tần suất từ bằng Hash với block mặc định `Hash.new(0)`."
+    },
+    {
+      "title": "Phương thức & tham số",
+      "level": "Cơ bản",
+      "summary": "def, tham số mặc định, splat `*args`, double splat `**opts` và implicit return.",
+      "code": "def chao(ten = \"bạn\")\n  \"Xin chào #{ten}!\"\nend\ndef tong(*so)\n  so.sum\nend\nputs chao\nputs chao(\"Minh\")\nputs tong(1, 2, 3, 4)",
+      "output": "Xin chào bạn!\nXin chào Minh!\n10",
+      "tip": "Giá trị của biểu thức cuối cùng trong phương thức tự động được trả về (không cần return).",
+      "exercise": "Viết phương thức `dien_tich(r)` trả về `Math::PI * r**2`."
+    },
+    {
+      "title": "Block, Proc & Lambda",
+      "level": "Trung cấp",
+      "summary": "Block là viên gạch của Ruby; yield, Proc và lambda với closure.",
+      "code": "def lap_2_lan\n  yield(\"lần 1\")\n  yield(\"lần 2\")\nend\nlap_2_lan { |s| puts \"Chạy #{s}\" }\n\ndef tao_bo_dem\n  dem = 0\n  -> { dem += 1 }\nend\ntang = tao_bo_dem\nputs \"#{tang.call} #{tang.call} #{tang.call}\"",
+      "output": "Chạy lần 1\nChạy lần 2\n1 2 3",
+      "tip": "Lambda kiểm tra số tham số chặt chẽ hơn Proc và `return` thoát khỏi lambda, không thoát hàm cha.",
+      "exercise": "Viết phương thức `doit` nhận block và đo thời gian chạy block đó."
+    },
+    {
+      "title": "Class & đối tượng",
+      "level": "Trung cấp",
+      "summary": "Class, initialize, instance variable `@` và attr_reader/accessor.",
+      "code": "class NhanVien\n  attr_accessor :luong\n  attr_reader :ten\n\n  def initialize(ten, luong)\n    @ten = ten\n    @luong = luong\n  end\n  def thong_tin\n    \"#{@ten}: #{@luong.to_i} VNĐ\"\n  end\nend\nnv = NhanVien.new(\"Minh\", 15_000_000)\nnv.luong *= 1.1\nputs nv.thong_tin",
+      "output": "Minh: 16500000 VNĐ",
+      "tip": "`attr_reader` tạo getter, `attr_writer` setter, `attr_accessor` cả hai.",
+      "exercise": "Thêm phương thức `class << self` định nghĩa class method `tat_ca`."
+    },
+    {
+      "title": "Kế thừa & Module Mixin",
+      "level": "Trung cấp",
+      "summary": "Kế thừa đơn với `<`, multiple include qua module và super.",
+      "code": "module CoKeu\n  def keu\n    \"...\"\n  end\nend\nclass DongVat\n  include CoKeu\nend\nclass Cho < DongVat\n  def keu\n    \"Gâu gâu!\"\n  end\nend\nclass Meo < DongVat\n  def keu\n    \"Meo meo!\"\n  end\nend\n[Cho.new, Meo.new, DongVat.new].each { |dv| puts dv.keu }",
+      "output": "Gâu gâu!\nMeo meo!\n...",
+      "tip": "Ruby không có multiple inheritance; module mixin là cách chia sẻ hành vi giữa nhiều lớp.",
+      "exercise": "Tạo module `CoDienTich` include vào 2 lớp hình học."
+    },
+    {
+      "title": "Xử lý ngoại lệ",
+      "level": "Trung cấp",
+      "summary": "begin / rescue / else / ensure và raise.",
+      "code": "begin\n  so = Integer(\"abc\")\n  puts 100 / so\nrescue ArgumentError => e\n  puts \"Lỗi: #{e.message}\"\nrescue ZeroDivisionError\n  puts \"Không thể chia cho 0\"\nelse\n  puts \"Thành công\"\nensure\n  puts \"Luôn chạy\"\nend",
+      "output": "Lỗi: invalid value for Integer(): \"abc\"\nLuôn chạy",
+      "tip": "Có thể bỏ `begin` ở đầu phương thức và viết `rescue` trực tiếp trong `def ... end`.",
+      "exercise": "Định nghĩa custom exception `class LoiChia < StandardError; end` và raise nó."
+    },
+    {
+      "title": "Đọc & ghi tệp",
+      "level": "Trung cấp",
+      "summary": "File.read / File.write và File.foreach đọc từng dòng.",
+      "code": "File.write(\"note.txt\", \"Dòng 1\\nDòng 2\")\nFile.foreach(\"note.txt\") { |dong| print \"-> #{dong}\" }",
+      "output": "-> Dòng 1\n-> Dòng 2",
+      "tip": "Dùng block với `File.open` để file tự đóng: `File.open(\"a.txt\", \"w\") { |f| f.write(...) }`.",
+      "exercise": "Đếm số dòng trong file bằng `File.foreach(...).count`."
+    },
+    {
+      "title": "Biểu thức chính quy",
+      "level": "Trung cấp",
+      "summary": "Regex literals `/.../`, `match`, `scan` và `gsub`.",
+      "code": "text = \"Liên hệ: minh@example.com hoặc 0901234567\"\nputs text[/\\w+@\\w+\\.\\w+/]\nputs text.scan(/0\\d{9}/).inspect\nputs \"  Học   Ruby  \".gsub(/\\s+/, \" \").strip",
+      "output": "minh@example.com\n[\"0901234567\"]\nHọc Ruby",
+      "tip": "Dùng `%r{...}` khi regex chứa nhiều dấu `/`; `=~` trả về vị trí khớp đầu tiên.",
+      "exercise": "Kiểm tra chuỗi có chứa ít nhất một chữ hoa và một chữ số."
+    },
+    {
+      "title": "Enumerable: map, select, reduce",
+      "level": "Trung cấp",
+      "summary": "Module Enumerable biến mảng/hash thành pipeline dữ liệu cực gọn.",
+      "code": "so = (1..6).to_a\nchan_binh_phuong = so.select { |x| x.even? }.map { |x| x**2 }\ntong = so.reduce(0, :+)\nputs chan_binh_phuong.inspect\nputs \"Tổng = #{tong}\"\nputs so.group_by { |x| x.even? ? \"chẵn\" : \"lẻ\" }.inspect",
+      "output": "[4, 16, 36]\nTổng = 21\n{\"chẵn\"=>[2, 4, 6], \"lẻ\"=>[1, 3, 5]}",
+      "tip": "Dùng `&:method` rút gọn block: `so.map(&:to_s)` tương đương `so.map { |x| x.to_s }`.",
+      "exercise": "Đếm tần suất từ bằng `words.group_by(&:itself).transform_values(&:size)`."
+    },
+    {
+      "title": "Thread & Ractor",
+      "level": "Nâng cao",
+      "summary": "Đa luồng với Thread, Queue; Ractor cho parallelism an toàn (Ruby 3).",
+      "code": "hang_doi = Queue.new\nthreads = 3.times.map do |id|\n  Thread.new do\n    sleep 0.02\n    hang_doi << \"Dữ liệu #{id}\"\n  end\nend\nthreads.each(&:join)\nputs hang_doi.size.times.map { hang_doi.pop }.sort",
+      "output": "[\"Dữ liệu 0\", \"Dữ liệu 1\", \"Dữ liệu 2\"]",
+      "tip": "MRI Ruby có GVL nên Thread giúp I/O song song; Ractor/Fork dùng cho tính toán song song thật.",
+      "exercise": "Đo thời gian 5 tác vụ `sleep 0.1` tuần tự vs. dùng Thread."
+    },
+    {
+      "title": "Gem, Bundler & cấu trúc project",
+      "level": "Nâng cao",
+      "summary": "Quản lý thư viện bằng Gemfile và tổ chức file theo quy ước.",
+      "code": "# --- Gemfile ---\nsource \"https://rubygems.org\"\ngem \"sinatra\"\n\n# --- app.rb ---\nrequire \"sinatra/base\"\nclass App < Sinatra::Base\n  get \"/\" do\n    \"Xin chào từ Ruby!\"\n  end\nend\n# Chạy: bundle install && bundle exec ruby app.rb",
+      "output": "GET / -> Xin chào từ Ruby!",
+      "tip": "Quy ước: `lib/` chứa logic, `bin/` chứa CLI, `spec/` chứa test RSpec.",
+      "exercise": "Tạo gem nhỏ của riêng bạn bằng `bundle gem ten_gem`."
+    },
+    {
+      "title": "JSON & Net::HTTP",
+      "level": "Nâng cao",
+      "summary": "Chuyển đổi JSON và gọi REST API với thư viện chuẩn.",
+      "code": "require \"json\"\nrequire \"net/http\"\nrequire \"uri\"\n\ndu_lieu = { name: \"Arena\", lang: \"Ruby\" }\nputs JSON.generate(du_lieu)\n\nuri = URI(\"https://httpbin.org/get\")\nres = Net::HTTP.get_response(uri)\nputs \"HTTP #{res.code}\"",
+      "output": "{\"name\":\"Arena\",\"lang\":\"Ruby\"}\nHTTP 200",
+      "tip": "Trong Rails hoặc project lớn, dùng gem `faraday` hoặc `httparty` để có retry, timeout, log.",
+      "exercise": "Gửi POST JSON bằng `Net::HTTP::Post` và parse phản hồi."
+    },
+    {
+      "title": "Dự án mini: Ứng dụng Todo CLI",
+      "level": "Dự án",
+      "summary": "Gộp class, Array of Hash, block và lưu JSON thành Todo CLI.",
+      "code": "class TodoApp\n  attr_reader :viec\n\n  def initialize\n    @viec = []\n  end\n  def them(ten)\n    @viec << { ten: ten, xong: false }\n  end\n  def hoan_thanh(stt)\n    @viec.fetch(stt)[:xong] = true\n  end\n  def hien_thi\n    @viec.each_with_index do |v, i|\n      puts \"#{i}. [#{v[:xong] ? \"x\" : \" \"}] #{v[:ten]}\"\n    end\n  end\nend\napp = TodoApp.new\napp.them(\"Học Ruby\")\napp.them(\"Làm bài tập\")\napp.hoan_thanh(0)\napp.hien_thi",
+      "output": "0. [x] Học Ruby\n1. [ ] Làm bài tập",
+      "tip": "Thêm lưu/đọc `JSON.generate(@viec)` để giữ danh sách qua các lần chạy.",
+      "exercise": "Thêm `xoa(stt)` và lệnh CLI `ruby todo.rb them \"...\"`."
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>tuaha2 1.0 — AI tiếng Việt offline từ đầu</title>
+<style>
+:root{--bg:#080b16;--sur:#11182b;--sur2:#18213a;--bd:rgba(148,163,184,.16);--tx:#eef2ff;--mut:#94a3b8;--a:#a78bfa;--b:#38bdf8;--ok:#34d399;--err:#fb7185;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--tx);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(700px 400px at 10% -10%,rgba(167,139,250,.16),transparent 70%),radial-gradient(700px 400px at 95% 0%,rgba(56,189,248,.12),transparent 70%)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+header{border-bottom:1px solid var(--bd);background:rgba(8,11,22,.9);backdrop-filter:blur(12px);padding:11px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#a78bfa,#38bdf8);color:#08101f;display:grid;place-items:center;font:800 15px var(--mono);flex-shrink:0}
+.brand{font-size:17px;font-weight:800;letter-spacing:-.02em}.brand span{background:linear-gradient(90deg,#a78bfa,#38bdf8);-webkit-background-clip:text;color:transparent}
+.brand small{display:block;font-size:11px;color:var(--mut);font-weight:400}
+.spacer{flex:1}
+.badge{font-size:11.5px;padding:5px 11px;border-radius:99px;border:1px solid rgba(52,211,153,.35);background:rgba(52,211,153,.1);color:var(--ok);white-space:nowrap}
+.btn{border:1px solid var(--bd);background:var(--sur2);padding:8px 13px;border-radius:10px;font-size:13px;font-weight:600}
+.btn:hover{border-color:var(--a)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-load{background:linear-gradient(135deg,#a78bfa,#6366f1);color:#08101f;border:none;padding:9px 16px}
+.btn-load.loaded{background:rgba(52,211,153,.15);color:var(--ok);border:1px solid rgba(52,211,153,.4)}
+main{flex:1;display:flex;flex-direction:column;max-width:980px;width:100%;margin:auto;padding:14px 16px 10px;min-height:0}
+.status{font-size:12.5px;color:var(--mut);padding:8px 12px;border-radius:10px;background:var(--sur);border:1px solid var(--bd);margin-bottom:12px}
+.status.ok{color:var(--ok);border-color:rgba(52,211,153,.3)}.status.err{color:var(--err);border-color:rgba(251,113,133,.35)}
+#chat{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:10px 4px 20px}
+.msg{display:flex;flex-direction:column;gap:5px;max-width:86%}
+.msg.user{align-self:flex-end}.msg.assistant{align-self:flex-start}
+.role{font-size:11px;font-weight:700;color:var(--a);padding-left:4px}.msg.user .role{color:var(--b);text-align:right}
+.body{padding:12px 16px;border-radius:15px;background:var(--sur);border:1px solid var(--bd);font-size:14.5px;line-height:1.62;white-space:pre-wrap;word-break:break-word}
+.msg.user .body{background:linear-gradient(135deg,rgba(56,189,248,.16),rgba(167,139,250,.12));border-color:rgba(56,189,248,.28)}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 12px;background:var(--sur);border:1px solid var(--bd);border-radius:14px;margin-bottom:10px;font-size:12px;color:var(--mut)}
+.controls label{display:flex;align-items:center;gap:6px}select,input[type=number]{background:var(--sur2);border:1px solid var(--bd);border-radius:7px;padding:4px 7px;width:64px;font:12px var(--mono)}
+.composer{display:flex;gap:9px;align-items:flex-end;border:1px solid var(--bd);border-radius:16px;background:var(--sur);padding:9px}
+#prompt{flex:1;background:none;border:none;outline:none;resize:none;min-height:42px;max-height:140px;font-size:14.5px;padding:10px}
+#prompt::placeholder{color:#64748b}
+.btn-send{background:linear-gradient(135deg,#a78bfa,#6366f1);color:#08101f;border:none;padding:11px 18px;border-radius:11px;font-weight:750}
+footer{font-size:11px;text-align:center;color:#64748b;padding:7px 0 10px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">t2</div>
+  <div class="brand"><span>tuaha2 1.0</span><small>AI tiếng Việt · tự xây từ đầu · offline</small></div>
+  <div class="spacer"></div>
+  <div class="badge">● OFFLINE · KHÔNG GỬI DỮ LIỆU</div>
+  <button class="btn" id="clearBtn" type="button">Xóa chat</button>
+  <button class="btn" id="exportBtn" type="button">Xuất chat</button>
+  <button class="btn btn-load" id="loadBtn" type="button">Nạp tuaha2 1.0</button>
+</header>
+<main>
+  <div class="status" id="status"></div>
+  <div id="chat">
+    <div class="msg assistant"><div class="role">tuaha2 1.0</div><div class="body">Xin chào! Mình là <b>tuaha2 1.0</b> — mô hình ngôn ngữ tiếng Việt được xây dựng từ con số 0 (tự viết kiến trúc, tự train tokenizer BPE, tự huấn luyện trọng số), chạy hoàn toàn offline trong trình duyệt. Chữ <b>2</b> trong tên mình luôn được giữ nguyên.<br><br>Bấm <b>«Nạp tuaha2 1.0»</b> ở góc trên để tải trọng số về máy, rồi đặt câu hỏi nhé.</div></div>
+  </div>
+  <div class="controls">
+    <label>Nhiệt độ <input type="number" id="temperature" value="0.8" min="0" max="2" step="0.1"></label>
+    <label>Top-K <input type="number" id="topk" value="40" min="1" max="200"></label>
+    <label>Tối đa token <input type="number" id="maxnew" value="80" min="8" max="160"></label>
+    <span class="spacer"></span>
+    <span>11,4M tham số · BPE 8.192 · INT8 ONNX · RoPE</span>
+  </div>
+  <div class="composer">
+    <textarea id="prompt" rows="1" disabled placeholder="Bấm «Nạp tuaha2 1.0» trước..."></textarea>
+    <button class="btn" id="stopBtn" type="button" disabled>Dừng</button>
+    <button class="btn-send" id="sendBtn" type="button" disabled>Gửi</button>
+  </div>
+</main>
+<footer>tuaha2 1.0 · Mọi suy luận diễn ra trên thiết bị của bạn · Không API, không Internet sau khi nạp model</footer>
+<script src="vendor/ort.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

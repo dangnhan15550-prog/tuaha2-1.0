@@ -1,0 +1,10 @@
+{
+  "name": "tuaha2 1.0",
+  "parameters": 11413248,
+  "vocab_size": 8192,
+  "max_seq_len": 512,
+  "quantization": "dynamic INT8 (ONNX Runtime)",
+  "int8_size_bytes": 12424183,
+  "training_tokens": 12394496,
+  "val_loss": 4.362873216470082
+}

@@ -1,0 +1,520 @@
+{
+  "model": "tuaha2 1.0",
+  "training": "from scratch (random initialization, no pretrained weights or fine-tuning)",
+  "architecture": "decoder-only Transformer: RoPE, Pre-LN, causal GELU MLP, tied embeddings",
+  "parameters": 11413248,
+  "vocab_size": 8192,
+  "context_length": 512,
+  "train_tokens": 9998336,
+  "optimizer": "AdamW beta=(0.9,0.95) wd=0.1, cosine decay, grad clip 1.0",
+  "peak_lr": 0.003,
+  "min_lr": 0.0003,
+  "effective_batch_tokens": 2048,
+  "steps": 4882,
+  "elapsed_minutes": 113.29,
+  "tokens_per_second": 1471,
+  "final_val_loss": 4.3629,
+  "loss_history": [
+    {
+      "step": 1,
+      "loss": 9.0718,
+      "tokens": 2048
+    },
+    {
+      "step": 50,
+      "loss": 7.7717,
+      "tokens": 102400
+    },
+    {
+      "step": 100,
+      "loss": 6.9899,
+      "tokens": 204800
+    },
+    {
+      "step": 150,
+      "loss": 6.7083,
+      "tokens": 307200
+    },
+    {
+      "step": 200,
+      "loss": 6.2449,
+      "tokens": 409600
+    },
+    {
+      "step": 250,
+      "loss": 6.0975,
+      "tokens": 512000
+    },
+    {
+      "step": 300,
+      "loss": 5.9587,
+      "tokens": 614400
+    },
+    {
+      "step": 350,
+      "loss": 5.7768,
+      "tokens": 716800
+    },
+    {
+      "step": 400,
+      "loss": 5.8028,
+      "tokens": 819200
+    },
+    {
+      "step": 450,
+      "loss": 5.6696,
+      "tokens": 921600
+    },
+    {
+      "step": 500,
+      "loss": 5.5647,
+      "tokens": 1024000
+    },
+    {
+      "step": 550,
+      "loss": 5.5559,
+      "tokens": 1126400
+    },
+    {
+      "step": 600,
+      "loss": 5.4269,
+      "tokens": 1228800
+    },
+    {
+      "step": 650,
+      "loss": 5.3902,
+      "tokens": 1331200
+    },
+    {
+      "step": 700,
+      "loss": 5.3513,
+      "tokens": 1433600
+    },
+    {
+      "step": 750,
+      "loss": 5.2244,
+      "tokens": 1536000
+    },
+    {
+      "step": 800,
+      "loss": 5.2378,
+      "tokens": 1638400
+    },
+    {
+      "step": 850,
+      "loss": 5.2081,
+      "tokens": 1740800
+    },
+    {
+      "step": 900,
+      "loss": 5.0999,
+      "tokens": 1843200
+    },
+    {
+      "step": 950,
+      "loss": 5.0404,
+      "tokens": 1945600
+    },
+    {
+      "step": 1000,
+      "loss": 5.025,
+      "tokens": 2048000
+    },
+    {
+      "step": 1050,
+      "loss": 4.9835,
+      "tokens": 2150400
+    },
+    {
+      "step": 1100,
+      "loss": 5.042,
+      "tokens": 2252800
+    },
+    {
+      "step": 1150,
+      "loss": 4.9627,
+      "tokens": 2355200
+    },
+    {
+      "step": 1200,
+      "loss": 4.798,
+      "tokens": 2457600
+    },
+    {
+      "step": 1250,
+      "loss": 4.6468,
+      "tokens": 2560000
+    },
+    {
+      "step": 1300,
+      "loss": 4.664,
+      "tokens": 2662400
+    },
+    {
+      "step": 1350,
+      "loss": 4.7134,
+      "tokens": 2764800
+    },
+    {
+      "step": 1400,
+      "loss": 4.5445,
+      "tokens": 2867200
+    },
+    {
+      "step": 1450,
+      "loss": 4.8234,
+      "tokens": 2969600
+    },
+    {
+      "step": 1500,
+      "loss": 4.6072,
+      "tokens": 3072000
+    },
+    {
+      "step": 1550,
+      "loss": 4.563,
+      "tokens": 3174400
+    },
+    {
+      "step": 1600,
+      "loss": 4.5163,
+      "tokens": 3276800
+    },
+    {
+      "step": 1650,
+      "loss": 4.4061,
+      "tokens": 3379200
+    },
+    {
+      "step": 1700,
+      "loss": 4.4667,
+      "tokens": 3481600
+    },
+    {
+      "step": 1750,
+      "loss": 4.4567,
+      "tokens": 3584000
+    },
+    {
+      "step": 1800,
+      "loss": 4.4489,
+      "tokens": 3686400
+    },
+    {
+      "step": 1850,
+      "loss": 4.4036,
+      "tokens": 3788800
+    },
+    {
+      "step": 1900,
+      "loss": 4.3231,
+      "tokens": 3891200
+    },
+    {
+      "step": 1950,
+      "loss": 4.2497,
+      "tokens": 3993600
+    },
+    {
+      "step": 2000,
+      "loss": 4.1911,
+      "tokens": 4096000
+    },
+    {
+      "step": 2050,
+      "loss": 4.0492,
+      "tokens": 4198400
+    },
+    {
+      "step": 2100,
+      "loss": 4.2477,
+      "tokens": 4300800
+    },
+    {
+      "step": 2150,
+      "loss": 4.2468,
+      "tokens": 4403200
+    },
+    {
+      "step": 2200,
+      "loss": 4.1177,
+      "tokens": 4505600
+    },
+    {
+      "step": 2250,
+      "loss": 4.0203,
+      "tokens": 4608000
+    },
+    {
+      "step": 2300,
+      "loss": 4.0976,
+      "tokens": 4710400
+    },
+    {
+      "step": 2350,
+      "loss": 3.9569,
+      "tokens": 4812800
+    },
+    {
+      "step": 2400,
+      "loss": 3.9706,
+      "tokens": 4915200
+    },
+    {
+      "step": 2450,
+      "loss": 3.745,
+      "tokens": 5017600
+    },
+    {
+      "step": 2500,
+      "loss": 3.9917,
+      "tokens": 5120000
+    },
+    {
+      "step": 2550,
+      "loss": 4.0361,
+      "tokens": 5222400
+    },
+    {
+      "step": 2600,
+      "loss": 4.0459,
+      "tokens": 5324800
+    },
+    {
+      "step": 2650,
+      "loss": 3.9535,
+      "tokens": 5427200
+    },
+    {
+      "step": 2700,
+      "loss": 3.9066,
+      "tokens": 5529600
+    },
+    {
+      "step": 2750,
+      "loss": 3.9055,
+      "tokens": 5632000
+    },
+    {
+      "step": 2800,
+      "loss": 3.7223,
+      "tokens": 5734400
+    },
+    {
+      "step": 2850,
+      "loss": 3.7305,
+      "tokens": 5836800
+    },
+    {
+      "step": 2900,
+      "loss": 3.6393,
+      "tokens": 5939200
+    },
+    {
+      "step": 2950,
+      "loss": 3.7272,
+      "tokens": 6041600
+    },
+    {
+      "step": 3000,
+      "loss": 3.79,
+      "tokens": 6144000
+    },
+    {
+      "step": 3050,
+      "loss": 3.7195,
+      "tokens": 6246400
+    },
+    {
+      "step": 3100,
+      "loss": 3.5692,
+      "tokens": 6348800
+    },
+    {
+      "step": 3150,
+      "loss": 3.7683,
+      "tokens": 6451200
+    },
+    {
+      "step": 3200,
+      "loss": 3.7904,
+      "tokens": 6553600
+    },
+    {
+      "step": 3250,
+      "loss": 3.6113,
+      "tokens": 6656000
+    },
+    {
+      "step": 3300,
+      "loss": 3.7661,
+      "tokens": 6758400
+    },
+    {
+      "step": 3350,
+      "loss": 3.5885,
+      "tokens": 6860800
+    },
+    {
+      "step": 3400,
+      "loss": 3.6784,
+      "tokens": 6963200
+    },
+    {
+      "step": 3450,
+      "loss": 3.4495,
+      "tokens": 7065600
+    },
+    {
+      "step": 3500,
+      "loss": 3.7855,
+      "tokens": 7168000
+    },
+    {
+      "step": 3550,
+      "loss": 3.5282,
+      "tokens": 7270400
+    },
+    {
+      "step": 3600,
+      "loss": 3.5226,
+      "tokens": 7372800
+    },
+    {
+      "step": 3650,
+      "loss": 3.5098,
+      "tokens": 7475200
+    },
+    {
+      "step": 3700,
+      "loss": 3.5676,
+      "tokens": 7577600
+    },
+    {
+      "step": 3750,
+      "loss": 3.6528,
+      "tokens": 7680000
+    },
+    {
+      "step": 3800,
+      "loss": 3.5067,
+      "tokens": 7782400
+    },
+    {
+      "step": 3850,
+      "loss": 3.505,
+      "tokens": 7884800
+    },
+    {
+      "step": 3900,
+      "loss": 3.5934,
+      "tokens": 7987200
+    },
+    {
+      "step": 3950,
+      "loss": 3.5568,
+      "tokens": 8089600
+    },
+    {
+      "step": 4000,
+      "loss": 3.4948,
+      "tokens": 8192000
+    },
+    {
+      "step": 4050,
+      "loss": 3.5834,
+      "tokens": 8294400
+    },
+    {
+      "step": 4100,
+      "loss": 3.3939,
+      "tokens": 8396800
+    },
+    {
+      "step": 4150,
+      "loss": 3.4778,
+      "tokens": 8499200
+    },
+    {
+      "step": 4200,
+      "loss": 3.5591,
+      "tokens": 8601600
+    },
+    {
+      "step": 4250,
+      "loss": 3.411,
+      "tokens": 8704000
+    },
+    {
+      "step": 4300,
+      "loss": 3.3282,
+      "tokens": 8806400
+    },
+    {
+      "step": 4350,
+      "loss": 3.3015,
+      "tokens": 8908800
+    },
+    {
+      "step": 4400,
+      "loss": 3.3518,
+      "tokens": 9011200
+    },
+    {
+      "step": 4450,
+      "loss": 3.3322,
+      "tokens": 9113600
+    },
+    {
+      "step": 4500,
+      "loss": 3.2999,
+      "tokens": 9216000
+    },
+    {
+      "step": 4550,
+      "loss": 3.4825,
+      "tokens": 9318400
+    },
+    {
+      "step": 4600,
+      "loss": 3.4948,
+      "tokens": 9420800
+    },
+    {
+      "step": 4650,
+      "loss": 3.453,
+      "tokens": 9523200
+    },
+    {
+      "step": 4700,
+      "loss": 3.2749,
+      "tokens": 9625600
+    },
+    {
+      "step": 4750,
+      "loss": 3.3548,
+      "tokens": 9728000
+    },
+    {
+      "step": 4800,
+      "loss": 3.4282,
+      "tokens": 9830400
+    },
+    {
+      "step": 4850,
+      "loss": 3.5498,
+      "tokens": 9932800
+    }
+  ],
+  "corpora": [
+    "Vietnamese Wikipedia plaintext (ffatty/plaintext-wikipedia-full-vietnamese, CC BY-SA 4.0)",
+    "200 programming lessons (10 languages) + 47 curated Vietnamese Q&A"
+  ],
+  "annealing": {
+    "tokens": 1198080,
+    "lr": 0.0003,
+    "cosine_to_zero": true,
+    "elapsed_minutes": 12.1
+  },
+  "total_training_tokens": 12394496
+}
