@@ -1,83 +1,135 @@
 # tuaha2 1.0
 
-> **Mô hình AI tiếng Việt tự xây dựng từ con số 0 — chạy hoàn toàn offline trong trình duyệt.**
-> Giữ nguyên chữ `2` trong tên **tuaha2 1.0**.
+> **A Vietnamese language model built from scratch — runs 100% offline.**
+> The `2` in **tuaha2 1.0** is a permanent part of the name.
 
-`tuaha2 1.0` **không phải fine-tuning** và **không nạp trọng số có sẵn**. Mọi thành phần đều được tạo mới trong dự án này:
+`tuaha2 1.0` is **not a fine-tune** and loads **no pretrained weights**. Every component was created in this repository:
 
-| Thành phần | Cách làm |
+| Component | How it was built |
 |---|---|
-| Tokenizer | BPE byte-level **tự huấn luyện** trên 8M ký tự tiếng Việt (8.192 token) |
-| Kiến trúc | Transformer decoder-only **tự viết** trong `tuaha2_model.py`: RoPE, Pre-LN, causal self-attention, GELU MLP, tied embeddings |
-| Trọng số | **Khởi tạo ngẫu nhiên** (`N(0, 0.02)`), huấn luyện bằng AdamW từ đầu |
-| Dữ liệu | 12,39 triệu token: Wikipedia tiếng Việt + 200 bài học lập trình + 47 Q&A nhận diện |
-| Huấn luyện | 10M token (loss 9,07 → ~3,4, val_loss 4,36) + 2 giai đoạn hạ nhiệt LR trên dữ liệu sạch |
-| Xuất bản | ONNX INT8 (~12 MB) + ONNX Runtime Web vendored locally → **không CDN, không API** |
+| Tokenizer | Byte-level BPE **trained from scratch** on 8M Vietnamese characters (8,192 tokens) |
+| Architecture | Decoder-only Transformer **written from scratch** in `tuaha2_model.py`: RoPE, Pre-LN, causal self-attention, GELU MLP, tied embeddings |
+| Weights | **Randomly initialized** (`N(0, 0.02)`) and trained end-to-end with AdamW |
+| Training data | 12.39M tokens: Vietnamese Wikipedia + 200 programming lessons + 47 curated Vietnamese Q&A |
+| Deployment | Dynamic INT8 ONNX (~12 MB) + locally vendored ONNX Runtime Web — **no CDN, no API calls** |
 
-**Quy mô:** 11.413.248 tham số · 6 lớp · 8 đầu attention · chiều embedding 384 · ngữ cảnh 256 token · từ vựng 8.192.
+**Specs:** 11,413,248 parameters · 6 layers · 8 attention heads · embedding dim 384 · context 256 tokens · 8,192-token vocabulary.
 
-## Chạy offline
+---
+
+## Run locally
+
+### Option 1 — Web UI (offline in your browser)
 
 ```bash
 cd web
 python3 -m http.server 8080
-# mở http://localhost:8080 → bấm "Nạp tuaha2 1.0"
 ```
 
-Sau khi trang đã nạp xong, bạn có thể **ngắt Internet** và tiếp tục dùng bình thường. Mọi phép tính chạy trên CPU/WASM của chính trình duyệt; câu hỏi không được gửi đi đâu.
+Open [http://localhost:8080](http://localhost:8080) and click **"Nạp tuaha2 1.0"** (Load model). Once loaded, you can disconnect from the Internet and keep chatting — inference runs entirely on your device via WebAssembly.
 
-> Cần máy chủ cục bộ vì trình duyệt chặn `fetch()` với `file://`. Chỉ cần mở `localhost` để nạp file, bản thân mô hình không kết nối mạng.
+> A local static server is required only because browsers block `fetch()` on `file://` URLs. No data is sent anywhere.
 
-## Huấn luyện lại từ đầu
+### Option 2 — Terminal (Python CLI)
+
+```bash
+python3 -m pip install -r requirements.txt
+python3 scripts/generate.py "Bạn là ai?"
+python3 scripts/generate.py --chat                     # interactive conversation
+python3 scripts/generate.py --greedy "Python là gì?"   # deterministic output
+```
+
+Useful flags: `--max-new-tokens 80`, `--temperature 0.5`, `--top-k 40`, `--top-p 0.92`, `--threads 2`.
+
+### Option 3 — Import in your own Python code
+
+```python
+import sys
+sys.path.insert(0, ".")
+from scripts.generate import load, reply
+
+model, tok = load()
+print(reply(model, tok, [], "Xin chào!", type("Args", (), {
+    "max_new_tokens": 60, "context": 256, "temperature": 0.5,
+    "top_k": 40, "top_p": 0.92, "greedy": False,
+})()))
+```
+
+---
+
+## Train it yourself from scratch
+
+Requires Python 3.10+ and ~2 GB RAM (CPU-only works; GPU accelerates via PyTorch automatically if available).
 
 ```bash
 python3 -m pip install -r requirements.txt
 
-# 1. Tải corpus tiếng Việt (xem scripts/fetch_corpus.py) vào work/corpus/vi_clean.txt
-# 2. Tự train BPE tokenizer
+# 1. Download & clean Vietnamese Wikipedia plaintext into work/corpus/vi_clean.txt
+python3 scripts/fetch_corpus.py
+
+# 2. Train the byte-level BPE tokenizer from scratch
 python3 scripts/train_tokenizer.py
-# 3. Tokenize corpus thành luồng uint32
+
+# 3. Tokenize the corpus into a uint32 token stream
 python3 scripts/prepare_data.py --max-tokens 14000000 --qa-repeat 40
-# 4. Train từ trọng số ngẫu nhiên
+
+# 4. Train the Transformer from random initialization
 python3 scripts/train.py --max-tokens 10000000 --batch-size 2 --grad-accum 4
-# 5. Giai đoạn hạ nhiệt LR trên dữ liệu sạch (vẫn là quá trình train từ đầu)
+
+# 5. Low-LR annealing on the clean balanced stream (still the same from-scratch model)
 python3 scripts/prepare_anneal.py
 python3 scripts/anneal.py --max-tokens 1200000
-# 6. Xuất ONNX INT8 cho web
+
+# 6. Export INT8 ONNX for the offline web UI
 python3 scripts/export_onnx.py
+
+# 7. Try it locally
+python3 scripts/generate.py --chat
 ```
 
-Số liệu huấn luyện thực tế nằm ở `data/training_report.json`.
-
-## Cấu trúc
-
-```
-tuaha2_model.py            Kiến trúc Transformer tự viết (PyTorch)
-model/
-  config.json              Cấu hình kiến trúc
-  tuaha2-1.0.pt            Trọng số PyTorch đã huấn luyện
-  tokenizer/tokenizer.json BPE tự học
-web/
-  index.html, app.js, tokenizer.js   Giao diện + inference offline
-  vendor/                  ONNX Runtime Web (local, không CDN)
-  model/tuaha2-1.0-int8.onnx
-scripts/                   Tạo corpus, train tokenizer, prepare, train, export
-data/                      identity.jsonl, courses.json, training_report.json
-```
-
-## Giới hạn cần biết
-
-Đây là mô hình **nhỏ (11,4M tham số) huấn luyện từ đầu trên ~10M token với CPU**, nên:
-- Có thể viết được câu tiếng Việt, trả lời nhận diện và các chủ đề đã thấy trong corpus/bài học, nhưng **chưa mượt và chưa chính xác như LLM lớn**.
-- Không có kiến thức thời sự, không suy luận dài, dễ lặp từ ở câu trả lời dài.
-- Muốn mạnh hơn: tăng `n_layer`/`n_embd`, tăng số token huấn luyện lên hàng trăm triệu/đấu phần tỷ và dùng GPU — cùng một mã nguồn này vẫn chạy được.
-
-## Nguồn dữ liệu & bản quyền
-
-- **Wikipedia tiếng Việt** qua `ffatty/plaintext-wikipedia-full-vietnamese` (dựa trên bản dump của Wikimedia Foundation), giấy phép **CC BY-SA 4.0**. Văn bản đã được lọc và dùng để huấn luyện; khi phân phối lại dữ liệu hoặc tác phẩm phái sinh cần tuân thủ CC BY-SA 4.0 và ghi nguồn.
-- `data/courses.json`: 200 bài học lập trình tiếng Việt (10 ngôn ngữ × 20 bài).
-- `data/identity.jsonl`: 47 cặp hỏi/đáp nhận diện do dự án tự soạn.
-- `web/vendor/`: ONNX Runtime Web © Microsoft, giấy phép MIT.
+Actual training metrics are recorded in `data/training_report.json`: loss 9.07 → ~3.4 over 10M main tokens (val_loss 4.36), followed by 2.39M annealing tokens (total 12,394,496 tokens, ~125 minutes on 2 CPU cores).
 
 ---
-**tuaha2 1.0** — tự viết, tự train, tự chạy.
+
+## Project layout
+
+```
+tuaha2_model.py                 Transformer written from scratch (PyTorch)
+model/
+  config.json                   Architecture config
+  tuaha2-1.0.pt                 Trained PyTorch weights
+  tokenizer/tokenizer.json      From-scratch BPE tokenizer
+web/
+  index.html, app.js, tokenizer.js   Offline chat UI + browser inference
+  vendor/                       ONNX Runtime Web (local, MIT)
+  model/tuaha2-1.0-int8.onnx    Quantized model (~12 MB)
+scripts/
+  fetch_corpus.py               Download & clean Vietnamese Wikipedia
+  train_tokenizer.py            Train BPE from scratch
+  prepare_data.py               Build training token stream
+  train.py                      Main from-scratch training loop
+  prepare_anneal.py, anneal.py  Low-LR annealing phase
+  export_onnx.py                ONNX + dynamic INT8 export
+  generate.py                   Local terminal CLI
+data/
+  identity.jsonl                47 curated Vietnamese Q&A
+  courses.json                  200 programming lessons (10 languages)
+  training_report.json          Full training metrics
+```
+
+## Known limitations
+
+This is a **small (11.4M-parameter) model trained from scratch on a CPU**, so:
+- It gives reliable answers on its identity and topics covered in the training corpus, but can still repeat itself or make mistakes on unfamiliar questions.
+- It has no up-to-date knowledge, weak long-form reasoning, and limited math ability. Always verify important answers.
+- To make it stronger, scale up `n_layer`/`n_embd` and train on hundreds of millions to billions of tokens on a GPU — the same code supports it.
+
+## Data sources & licenses
+
+- **Vietnamese Wikipedia** via [`ffatty/plaintext-wikipedia-full-vietnamese`](https://huggingface.co/datasets/ffatty/plaintext-wikipedia-full-vietnamese) (derived from Wikimedia Foundation dumps), licensed under **CC BY-SA 4.0**. Share-alike attribution applies to redistributions and derivative works.
+- `data/courses.json`: 200 Vietnamese programming lessons (10 languages × 20 lessons).
+- `data/identity.jsonl`: 47 curated identity/general Q&A pairs authored for this project.
+- `web/vendor/`: ONNX Runtime Web © Microsoft Corporation, MIT License.
+
+---
+**tuaha2 1.0** — written from scratch, trained from scratch, runs offline.
