@@ -17,6 +17,14 @@
 
 ---
 
+## Demo chat
+
+A real offline conversation with **tuaha2 1.0** in the browser (screenshot from `screenshots/demo-chat.png`):
+
+![tuaha2 1.0 demo chat](screenshots/demo-chat.png)
+
+---
+
 ## Run locally
 
 ### Option 1 — Web UI (offline in your browser)
