@@ -10,7 +10,8 @@
 | Tokenizer | Byte-level BPE **trained from scratch** on 8M Vietnamese characters (8,192 tokens) |
 | Architecture | Decoder-only Transformer **written from scratch** in `tuaha2_model.py`: RoPE, Pre-LN, causal self-attention, GELU MLP, tied embeddings |
 | Weights | **Randomly initialized** (`N(0, 0.02)`) and trained end-to-end with AdamW |
-| Training data | 12.39M tokens: Vietnamese Wikipedia + 200 programming lessons + 47 curated Vietnamese Q&A |
+| Training data | ~11.4M tokens: Vietnamese Wikipedia (53%), Vietnamese chat (35%), arithmetic (10%), programming lessons (1.1%), curated Q&A (0.6%) |
+| Arithmetic | Exact results come from a deterministic built-in calculator in the web UI (`web/calc.js`); the 11.4M model itself does **not** compute reliably |
 | Deployment | Dynamic INT8 ONNX (~12 MB) + locally vendored ONNX Runtime Web — **no CDN, no API calls** |
 
 **Specs:** 11,413,248 parameters · 6 layers · 8 attention heads · embedding dim 384 · context 256 tokens · 8,192-token vocabulary.
@@ -95,7 +96,9 @@ python3 scripts/export_onnx.py
 python3 scripts/generate.py --chat
 ```
 
-Actual training metrics are recorded in `data/training_report.json`: loss 9.07 → ~3.4 over 10M main tokens (val_loss 4.36), followed by 2.39M annealing tokens (total 12,394,496 tokens, ~125 minutes on 2 CPU cores).
+Actual training metrics are in `data/training_report.json`: loss 9.05 → ~3.2 over 10M main tokens (val_loss **3.37**), plus ~1.4M low-LR annealing/polish tokens — 11,397,120 tokens total, ~100 minutes on 2 CPU cores.
+
+The chat corpus is [`5CD-AI/Vietnamese-Multi-turn-Chat-Alpaca`](https://huggingface.co/datasets/5CD-AI/Vietnamese-Multi-turn-Chat-Alpaca) (Apache-2.0). Coding lessons are intentionally down-weighted to ~1.1% of the main stream after v1 tended to emit code on unrelated prompts.
 
 ---
 
@@ -119,24 +122,27 @@ scripts/
   prepare_anneal.py, anneal.py  Low-LR annealing phase
   export_onnx.py                ONNX + dynamic INT8 export
   generate.py                   Local terminal CLI
+web/calc.js                     Deterministic offline arithmetic evaluator
 data/
-  identity.jsonl                47 curated Vietnamese Q&A
+  identity.jsonl                50 curated Vietnamese Q&A
   courses.json                  200 programming lessons (10 languages)
   training_report.json          Full training metrics
 ```
 
 ## Known limitations
 
-This is a **small (11.4M-parameter) model trained from scratch on a CPU**, so:
-- It gives reliable answers on its identity and topics covered in the training corpus, but can still repeat itself or make mistakes on unfamiliar questions.
-- It has no up-to-date knowledge, weak long-form reasoning, and limited math ability. Always verify important answers.
-- To make it stronger, scale up `n_layer`/`n_embd` and train on hundreds of millions to billions of tokens on a GPU — the same code supports it.
+This is a **small (11.4M-parameter) model trained from scratch on a CPU** — roughly 1,000× less training data than modern chat models:
+- It reliably answers identity questions and can converse on familiar topics, but **often repeats phrases or falls back to memorized snippets** on open-ended or factual questions (e.g. general knowledge, stories).
+- It **cannot do arithmetic or multi-step reasoning on its own**; the web UI therefore delegates numeric expressions to `web/calc.js` for exact results.
+- It cannot write complete programs or self-test its code. Its architecture and training loop were written by humans; only the weights are learned from data.
+- No up-to-date knowledge. Always verify important answers.
+- To make it genuinely stronger, scale up `n_layer`/`n_embd` and train on hundreds of millions to billions of tokens on a GPU — the same code supports it.
 
 ## Data sources & licenses
 
 - **Vietnamese Wikipedia** via [`ffatty/plaintext-wikipedia-full-vietnamese`](https://huggingface.co/datasets/ffatty/plaintext-wikipedia-full-vietnamese) (derived from Wikimedia Foundation dumps), licensed under **CC BY-SA 4.0**. Share-alike attribution applies to redistributions and derivative works.
 - `data/courses.json`: 200 Vietnamese programming lessons (10 languages × 20 lessons).
-- `data/identity.jsonl`: 47 curated identity/general Q&A pairs authored for this project.
+- `data/identity.jsonl`: 50 curated identity/general Q&A pairs authored for this project.
 - `web/vendor/`: ONNX Runtime Web © Microsoft Corporation, MIT License.
 
 ---

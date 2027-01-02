@@ -1,4 +1,5 @@
 import { Tuaha2Tokenizer } from "./tokenizer.js";
+import { tryCalculate } from "./calc.js";
 
 const ort = window.ort;
 ort.env.wasm.wasmPaths = new URL("vendor/", location.href).href;
@@ -111,6 +112,20 @@ async function generate(promptText) {
   state.stop = false;
   $("#sendBtn").disabled = true;
   $("#stopBtn").disabled = false;
+
+  // Deterministic calculator handles arithmetic exactly (the 11.4M model alone
+  // cannot be trusted with multi-digit math).
+  const calc = tryCalculate(promptText);
+  if (calc) {
+    const body = addMessage("assistant", calc.answer);
+    body.parentElement.querySelector(".role").textContent = "tuaha2 1.0 · Máy tính";
+    setStatus("● Tính toán chính xác bằng công cụ cục bộ · offline", "ok");
+    state.history.push({ q: promptText, a: calc.answer });
+    state.generating = false;
+    $("#sendBtn").disabled = false;
+    $("#stopBtn").disabled = true;
+    return;
+  }
 
   const temp = parseFloat($("#temperature").value);
   const topK = parseInt($("#topk").value, 10);

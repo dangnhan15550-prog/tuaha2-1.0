@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT))
 from tuaha2_model import Config, Tuaha2LM
 
 TOKENS = ROOT / "work" / "anneal_tokens.bin"
+DEFAULT_TOKENS = TOKENS
 CKPT = ROOT / "model" / "tuaha2-1.0.pt"
 
 
@@ -39,11 +40,12 @@ def main():
     ap.add_argument("--seq-len", type=int, default=256)
     ap.add_argument("--grad-accum", type=int, default=4)
     ap.add_argument("--log-every", type=int, default=25)
+    ap.add_argument("--stream", default=str(DEFAULT_TOKENS))
     args = ap.parse_args()
 
     torch.set_num_threads(2)
     rng = np.random.default_rng(20270103)
-    data = np.memmap(TOKENS, dtype=np.uint32, mode="r")
+    data = np.memmap(args.stream, dtype=np.uint32, mode="r")
     ck = torch.load(CKPT, map_location="cpu", weights_only=False)
     cfg = Config(**ck["cfg"])
     model = Tuaha2LM(cfg)
