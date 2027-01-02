@@ -16,6 +16,8 @@
 
 **Specs:** 11,413,248 parameters · 6 layers · 8 attention heads · embedding dim 384 · context 256 tokens · 8,192-token vocabulary.
 
+**Hugging Face model:** [dangnhan15550/tuaha2-1.0](https://huggingface.co/dangnhan15550/tuaha2-1.0)
+
 ---
 
 ## Demo chat
