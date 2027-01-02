@@ -103,6 +103,19 @@ export function cleanOutput(text) {
       }
     }
   }
+  // Detect repeated word n-grams occurring 3+ times consecutively
+  const words = text.split(/\s+/);
+  for (let n = 3; n <= 10; n++) {
+    for (let i = 0; i + 3 * n <= words.length; i++) {
+      const a = words.slice(i, i + n).join(" ");
+      const b = words.slice(i + n, i + 2 * n).join(" ");
+      const c = words.slice(i + 2 * n, i + 3 * n).join(" ");
+      if (a === b && b === c && a.length >= 12) {
+        return words.slice(0, i).join(" ").trim()
+          + "\n\n(Mình là model 11,4M nên bị lặp ở câu này — bạn hỏi ngắn hơn hoặc cụ thể hơn nhé.)";
+      }
+    }
+  }
   // Detect a repeated substring chunk appearing >= 4 times in the tail
   const tail = text.slice(-240);
   for (let len = 16; len <= 48; len += 4) {

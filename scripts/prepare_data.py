@@ -54,6 +54,7 @@ def main():
     ap.add_argument("--qa-repeat", type=int, default=12, help="identity Q&A repeats")
     ap.add_argument("--lesson-repeat", type=int, default=2, help="coding lesson repeats")
     ap.add_argument("--chat-limit", type=int, default=12697)
+    ap.add_argument("--chat-repeat", type=int, default=2)
     ap.add_argument("--arith", type=int, default=30000)
     args = ap.parse_args()
 
@@ -93,7 +94,7 @@ def main():
     # Vietnamese multi-turn chat -> single-turn pairs (with occasional previous turn)
     if CHAT.exists():
         chat = json.loads(CHAT.read_text(encoding="utf-8"))
-        rng.shuffle(chat)
+        base_chat = []
         for row in chat[:args.chat_limit]:
             conv = row.get("conversations", [])
             prev = ""
@@ -103,8 +104,10 @@ def main():
                 if not h or not g or len(h) > 1200 or len(g) > 1800:
                     continue
                 q = (prev + "\n" + h) if (prev and rng.random() < 0.2) else h
-                docs.append(("chat", (q, g)))
+                base_chat.append(("chat", (q, g)))
                 prev = h
+        for _ in range(args.chat_repeat):
+            docs.extend(base_chat)
 
     # Wikipedia plain documents
     wiki_lines = []

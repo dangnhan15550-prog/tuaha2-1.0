@@ -10,7 +10,7 @@
 | Tokenizer | Byte-level BPE **trained from scratch** on 8M Vietnamese characters (8,192 tokens) |
 | Architecture | Decoder-only Transformer **written from scratch** in `tuaha2_model.py`: RoPE, Pre-LN, causal self-attention, GELU MLP, tied embeddings |
 | Weights | **Randomly initialized** (`N(0, 0.02)`) and trained end-to-end with AdamW |
-| Training data | ~11.4M tokens: Vietnamese Wikipedia (53%), Vietnamese chat (35%), arithmetic (10%), programming lessons (1.1%), curated Q&A (0.6%) |
+| Training data | ~21.1M tokens: Vietnamese Wikipedia (53.5%), Vietnamese chat (35.6%), arithmetic (9.3%), programming lessons (1.1%), curated Q&A (0.5%) |
 | Local tools | `web/calc.js` (exact arithmetic), `web/guard.js` (short/slang prompts, loop truncation), `web/code_snippets.js` (retrieval of 200 built-in code examples) — all labeled as local tools, not model output |
 | Deployment | Dynamic INT8 ONNX (~12 MB) + locally vendored ONNX Runtime Web — **no CDN, no API calls** |
 
@@ -22,9 +22,9 @@
 
 ## Demo chat
 
-A real offline conversation with **tuaha2 1.0** in the browser (screenshot from `screenshots/demo-chat-v3.png`):
+A real offline conversation with **tuaha2 1.0** in the browser (screenshot from `screenshots/demo-chat-v4.png`):
 
-![tuaha2 1.0 demo chat](screenshots/demo-chat-v3.png)
+![tuaha2 1.0 demo chat](screenshots/demo-chat-v4.png)
 
 ---
 
@@ -98,7 +98,7 @@ python3 scripts/export_onnx.py
 python3 scripts/generate.py --chat
 ```
 
-Actual training metrics are in `data/training_report.json`: loss 9.05 → ~3.2 over 10M main tokens (val_loss **3.37**), plus ~1.4M low-LR annealing/polish tokens — 12,896,256 tokens total, ~100 minutes on 2 CPU cores.
+Actual training metrics are in `data/training_report.json`: loss 9.05 → ~2.96 over 20M main tokens (val_loss **2.94**), plus ~1.09M low-LR annealing/polish tokens — 21,086,208 tokens total, ~188 minutes on 2 CPU cores.
 
 The chat corpus is [`5CD-AI/Vietnamese-Multi-turn-Chat-Alpaca`](https://huggingface.co/datasets/5CD-AI/Vietnamese-Multi-turn-Chat-Alpaca) (Apache-2.0). Coding lessons are intentionally down-weighted to ~1.1% of the main stream after v1 tended to emit code on unrelated prompts.
 

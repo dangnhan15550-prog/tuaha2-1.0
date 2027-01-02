@@ -23,12 +23,12 @@ No pretrained weights, no fine-tuning: the Transformer architecture is written f
 | Parameters | 11,413,248 |
 | Architecture | Decoder-only Transformer, 6 layers, 8 heads, dim 384, RoPE, Pre-LN, GELU, tied embeddings |
 | Context / vocab | 256 training tokens / 8,192 BPE tokens |
-| Training tokens | 12,896,256 (10M main + ~2.9M low-LR annealing/polish) |
-| Final val loss | 3.37 |
+| Training tokens | 21,086,208 (20M main + ~1.09M low-LR annealing/polish) |
+| Final val loss | 2.94 |
 | Formats | PyTorch (`.pt`, ~44 MB) and dynamic INT8 ONNX (~12 MB) |
 | Code & demo | https://github.com/dangnhan15550-prog/tuaha2-1.0 |
 
-![Demo chat](demo-chat-v3.png)
+![Demo chat](demo-chat-v4.png)
 
 ## Usage
 
