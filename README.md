@@ -20,9 +20,9 @@
 
 ## Demo chat
 
-A real offline conversation with **tuaha2 1.0** in the browser (screenshot from `screenshots/demo-chat.png`):
+A real offline conversation with **tuaha2 1.0** in the browser (screenshot from `screenshots/demo-chat-v2.png`):
 
-![tuaha2 1.0 demo chat](screenshots/demo-chat.png)
+![tuaha2 1.0 demo chat](screenshots/demo-chat-v2.png)
 
 ---
 
