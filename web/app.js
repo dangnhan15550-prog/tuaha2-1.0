@@ -1,5 +1,6 @@
 import { Tuaha2Tokenizer } from "./tokenizer.js";
 import { tryCalculate } from "./calc.js";
+import { guardInput, cleanOutput } from "./guard.js";
 
 const ort = window.ort;
 ort.env.wasm.wasmPaths = new URL("vendor/", location.href).href;
@@ -127,6 +128,20 @@ async function generate(promptText) {
     return;
   }
 
+  // Deterministic guardrails for short/slang prompts and code retrieval from
+  // the 200 built-in lessons (the 11.4M model alone is not reliable here).
+  const guard = guardInput(promptText);
+  if (guard) {
+    const body = addMessage("assistant", guard.answer);
+    body.parentElement.querySelector(".role").textContent = "tuaha2 1.0 · " + guard.source;
+    setStatus("● " + guard.source + " · offline", "ok");
+    state.history.push({ q: promptText, a: guard.answer });
+    state.generating = false;
+    $("#sendBtn").disabled = false;
+    $("#stopBtn").disabled = true;
+    return;
+  }
+
   const temp = parseFloat($("#temperature").value);
   const topK = parseInt($("#topk").value, 10);
   const maxNew = parseInt($("#maxnew").value, 10);
@@ -174,7 +189,7 @@ async function generate(promptText) {
     }
     await new Promise(r => setTimeout(r, 0));
   }
-  const answer = tok.decode(generated).trim();
+  const answer = cleanOutput(tok.decode(generated).trim());
   outEl.textContent = answer || "(không tạo được câu trả lời — thử đổi prompt hoặc tăng nhiệt độ)";
   const dt = (performance.now() - t0) / 1000;
   setStatus(`● Xong: ${tokenCount} token trong ${dt.toFixed(1)}s (${(tokenCount / Math.max(dt, 0.01)).toFixed(1)} tok/s) · offline`, "ok");

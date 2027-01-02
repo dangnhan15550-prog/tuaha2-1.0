@@ -23,12 +23,12 @@ No pretrained weights, no fine-tuning: the Transformer architecture is written f
 | Parameters | 11,413,248 |
 | Architecture | Decoder-only Transformer, 6 layers, 8 heads, dim 384, RoPE, Pre-LN, GELU, tied embeddings |
 | Context / vocab | 256 training tokens / 8,192 BPE tokens |
-| Training tokens | 11,397,120 (10M main + ~1.4M low-LR annealing) |
+| Training tokens | 12,896,256 (10M main + ~2.9M low-LR annealing/polish) |
 | Final val loss | 3.37 |
 | Formats | PyTorch (`.pt`, ~44 MB) and dynamic INT8 ONNX (~12 MB) |
 | Code & demo | https://github.com/dangnhan15550-prog/tuaha2-1.0 |
 
-![Demo chat](demo-chat-v2.png)
+![Demo chat](demo-chat-v3.png)
 
 ## Usage
 
@@ -51,6 +51,10 @@ cd web && python3 -m http.server 8080   # http://localhost:8080, click "Nạp tu
 - Procedural Vietnamese arithmetic — 10%
 - 200 Vietnamese programming lessons — 1.1% (down-weighted to avoid code hallucination)
 - 50 curated identity/general Q&A — 0.6%
+
+## Local guardrails in the demo web UI
+
+Short slang prompts, identity facts, exact arithmetic, and code retrieval are handled by transparent deterministic rules (`web/guard.js`, `web/calc.js`, `web/code_snippets.js`), each labeled as a local tool rather than model output. The neural weights alone remain a small 11.4M from-scratch model.
 
 ## Important limitations
 

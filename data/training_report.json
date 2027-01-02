@@ -513,21 +513,12 @@
     "50 curated Vietnamese Q&A + 30,000 procedural arithmetic examples"
   ],
   "annealing": {
-    "phases": [
-      {
-        "tokens": 1000000,
-        "lr": 0.00015,
-        "data": "balanced chat/identity/arithmetic/lessons"
-      },
-      {
-        "tokens": 400000,
-        "lr": 0.0001,
-        "data": "curated identity + chat polish"
-      }
-    ],
-    "final_val_loss": 3.3696
+    "tokens": 1499136,
+    "lr": 8e-05,
+    "cosine_to_zero": true,
+    "elapsed_minutes": 12.61
   },
-  "total_training_tokens": 11397120,
+  "total_training_tokens": 12896256,
   "main_stream_token_share": {
     "wiki": 0.532,
     "chat": 0.354,
@@ -535,5 +526,10 @@
     "lesson": 0.011,
     "qa": 0.006
   },
-  "note": "Trained from random initialization; final selected checkpoint after main + annealing phases. A deterministic in-browser calculator handles exact arithmetic."
+  "note": "Trained from random initialization. Deterministic local tools in the web UI (calc.js, guard.js, code_snippets.js) handle exact arithmetic, short/slang prompts, identity facts and retrieval of 200 built-in code snippets; the 11.4M model itself is not reliable on these.",
+  "final_polish": {
+    "tokens": 1500000,
+    "lr": 8e-05,
+    "data": "chat_guards + identity + 200 code instructions + short chat + arithmetic"
+  }
 }
